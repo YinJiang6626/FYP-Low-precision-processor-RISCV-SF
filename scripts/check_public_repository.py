@@ -45,6 +45,7 @@ ALLOWED_ARTIFACTS = {
     path for path in REQUIRED_PATHS if path.startswith("artifacts/")
 }
 FORBIDDEN_SUFFIXES = {".bit", ".bin", ".dcp", ".jou", ".log", ".pb", ".pyc"}
+ALLOWED_RELEASE_FILES = {"compiler/l0/01_test/board.bit"}
 
 
 def normalize(path: str) -> str:
@@ -63,6 +64,8 @@ def forbidden_reason(path: str) -> str | None:
         return "generated Vivado top-level directory"
     if "__pycache__" in parts:
         return "Python bytecode cache"
+    if normalized in ALLOWED_RELEASE_FILES:
+        return None
     if PurePosixPath(normalized).suffix.lower() in FORBIDDEN_SUFFIXES:
         return "generated tool output"
     if normalized.startswith("artifacts/") and normalized not in ALLOWED_ARTIFACTS:

@@ -10,6 +10,7 @@
 
 # Tool and language products
 *.bit
+!/compiler/l0/01_test/board.bit
 *.bin
 *.dcp
 *.jou

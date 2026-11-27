@@ -40,3 +40,7 @@ $out = 'D:\project_in_process\board_builds\l0-sdot'
 After programming it, `l0/run_board_l0.tcl` starts the CPU and verifies the two
 result words (`65` and `0x50415353`). It also rejects stale or mismatched
 bitstreams.
+
+The verified L0 image for the current 50 MHz build is published at
+`compiler/l0/01_test/`. After future builds, copy the final `board.bit` and
+`board.ltx` there, update its README hashes/build ID, and commit the files.
