@@ -22,6 +22,8 @@ __pycache__/
 xsim.dir/
 /artifacts/vivado/
 /artifacts/board/
+/artifacts/l0/
+/vivado_featurestore.json
 
 # Generated release archives and local delivery probes
 /artifacts/delivery/*
