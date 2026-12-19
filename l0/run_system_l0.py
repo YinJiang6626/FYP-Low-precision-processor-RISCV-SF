@@ -1,4 +1,4 @@
-"""Run the minimal L0 image through the complete FPGA wrapper in XSim."""
+"""Run a minimal or full L0 image through the complete FPGA wrapper in XSim."""
 import argparse
 import hashlib
 import json
@@ -24,28 +24,37 @@ def main():
     parser.add_argument('--out', type=Path, default=ROOT/'artifacts/l0/system-sim')
     parser.add_argument('--vivado-bin', type=Path,
                         default=Path(r'D:\AMDDesignTools\2026.2\Vivado\bin'))
+    parser.add_argument('--max-cycles', type=int, default=5000000)
     args = parser.parse_args()
     image = args.image_dir.resolve()
     out = args.out.resolve()
     vivado = args.vivado_bin.resolve()
     if out.exists():
-        shutil.rmtree(out)
+        raise SystemExit(f'output already exists; choose a fresh --out: {out}')
     out.mkdir(parents=True)
     meta = {'config': 'overlay_nn1', 'test': 'l0_sdot',
             'scope': 'complete FPGA wrapper simulation', 'status': 'RUNNING'}
     try:
         for name in ('imem.hex', 'dmem.hex', 'expected.json'):
             shutil.copy2(image/name, out/name)
-        expected = json.loads((out/'expected.json').read_text())['signature']
+        specification = json.loads((out/'expected.json').read_text())
+        expected = specification['signature']
+        mask = specification.get('mask', [0xffffffff]*len(expected))
+        if not 0 < len(expected) <= 16384 or len(mask) != len(expected):
+            raise ValueError('invalid signature length or mask')
+        digest_words = specification.get('digest_words', len(expected))
+        meta['test'] = specification['test']
         padding = [0] * (16384-len(expected))
         (out/'expected.hex').write_text(
             ''.join(f'{value:08x}\n' for value in expected+padding))
         (out/'expected_mask.hex').write_text(
-            ''.join(f'{value:08x}\n' for value in [0xffffffff]*len(expected)+padding))
+            ''.join(f'{value:08x}\n' for value in mask+padding))
 
         sources = resolve_sources('overlay_nn1', platform='fpga')
         sources += [ROOT/'rtl/platform/fpga/fyp_nn_system.sv',
                     ROOT/'verification/tb/tb_fyp_nn_system.sv']
+        meta['sources_sha256'] = {path.relative_to(ROOT).as_posix(): sha(path) for path in sources}
+        meta['expected_sha256'] = sha(out/'expected.json')
         glbl = vivado.parent/'data/verilog/src/glbl.v'
         if not glbl.is_file():
             raise FileNotFoundError(f'Vivado glbl.v not found: {glbl}')
@@ -63,7 +72,8 @@ def main():
         (out/'xelab.args').write_text(
             '--generic_top "NN_ENABLE=1"\n'
             f'--generic_top "EXPECTED_WORDS={len(expected)}"\n'
-            f'--generic_top "DIGEST_WORDS={len(expected)}"\n')
+            f'--generic_top "DIGEST_WORDS={digest_words}"\n'
+            f'--generic_top "MAX_CYCLES={args.max_cycles}"\n')
         invoke([vivado/'xelab.bat', 'xil_defaultlib.tb_fyp_nn_system',
                 'xil_defaultlib.glbl', '-L', 'unisims_ver', '--file', 'xelab.args',
                 '--mt', '2', '--snapshot', 'wrapper'], out, 'xelab.stdout.log')

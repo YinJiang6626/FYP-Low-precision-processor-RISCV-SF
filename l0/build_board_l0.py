@@ -22,11 +22,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--image-dir', type=Path, default=ROOT/'artifacts/l0/sdot')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--simulation', type=Path,
+                        help='required passing wrapper simulation for a full L0 image')
     parser.add_argument('--vivado', default=os.environ.get(
         'VIVADO', r'D:\AMDDesignTools\2026.2\Vivado\bin\vivado.bat'))
     args = parser.parse_args()
     image = args.image_dir.resolve()
     out = args.out.resolve()
+    specification = json.loads((image/'expected.json').read_text())
+    board_script = ROOT/('l0/build_board_full.tcl' if specification['test'] == 'l0_full'
+                         else 'scripts/build_board.tcl')
+    if specification['test'] == 'l0_full':
+        if not args.simulation:
+            raise SystemExit('full L0 board build requires --simulation DIR')
+        sys.path.insert(0, str(ROOT/'l0/full'))
+        from check import check
+        check(image, args.simulation)
+        if len(specification['signature']) > 512:
+            raise SystemExit('signature exceeds the board capture RAM')
     if out.exists():
         raise SystemExit(f'output already exists: {out}')
     out.mkdir(parents=True)
@@ -43,7 +56,10 @@ def main():
     selected = set(sources)
     for directory in include_dirs:
         selected.update(path for path in directory.rglob('*') if path.is_file())
-    selected.update((ROOT/'scripts/build_board.tcl', Path(__file__).resolve()))
+    selected.update((board_script, Path(__file__).resolve()))
+    if specification['test'] == 'l0_full':
+        software = json.loads((image/'build.json').read_text())
+        selected.update(ROOT/path for path in software['sources'])
     records = [{'path': path.relative_to(ROOT).as_posix(), 'sha256': sha(path)}
                for path in sorted(selected)]
     memory = {name: sha(image/name)
@@ -54,13 +70,17 @@ def main():
     for name in memory:
         shutil.copy2(image/name, out/name)
     manifest = {
-        'config': 'overlay_nn1', 'test': 'l0_sdot', 'build_id': build_id,
+        'config': 'overlay_nn1', 'test': specification['test'], 'build_id': build_id,
         'source_identity_sha256': hashlib.sha256(identity).hexdigest(),
         'sources': records, 'memory_sha256': memory, 'target_period_ns': 20,
         'status': 'BUILDING',
         'base_commit': subprocess.check_output(
             ['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
     }
+    if specification['test'] == 'l0_full':
+        shutil.copy2(image/'build.json', out/'software-build.json')
+        manifest['software_build_sha256'] = sha(out/'software-build.json')
+        manifest['simulation_run_sha256'] = sha(args.simulation/'run.json')
     values = {
         'board_sources': '[list ' + ' '.join(brace(path) for path in sources) + ']',
         'board_includes': '[list ' + ' '.join(brace(path)
@@ -72,7 +92,7 @@ def main():
         ''.join(f'set {key} {value}\n' for key, value in values.items()))
     (out/'build.json').write_text(json.dumps(manifest, indent=2) + '\n')
     command = [args.vivado, '-mode', 'batch', '-notrace', '-source',
-               str(ROOT/'scripts/build_board.tcl'), '-log', str(out/'vivado.log'),
+               str(board_script), '-log', str(out/'vivado.log'),
                '-journal', str(out/'vivado.jou'), '-tclargs', str(out/'inputs.tcl')]
     with (out/'build.stdout.log').open('w') as log:
         code = subprocess.call(command, cwd=out, stdout=log,

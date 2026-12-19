@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-19T20:09:10.366546+08:00",
+  "test": "l0_full",
+  "software": "PASS",
+  "native_reference": "PASS",
+  "simulation": "PASS",
+  "implementation_50mhz": "PASS",
+  "physical_board": "NOT_RUN",
+  "physical_reason": "XSDB connected to the local hardware server but enumerated no JTAG targets",
+  "build_id": "8c8414e7",
+  "instruction_vectors": 3070,
+  "packing_checks": 1226,
+  "kernel_cases": 135,
+  "regression_tests": 42,
+  "signature_words": 479,
+  "implementation": {
+    "period_ns": 20.0,
+    "wns_ns": 1.517,
+    "whs_ns": 0.01,
+    "drc_errors": 0
+  },
+  "files_sha256": {
+    "board.bit": "13e55668a0323b797a69a7757a2055c689ab7a57ae9cdf563918fe344a2da9c4",
+    "board.ltx": "55dd6e4197cbb667702332ae37e443c11969b9004d88c2baff67c46a07c42af1",
+    "build.json": "03e18344b9d13bd17a082a7801a9ca86bb6b8a19dd3baa1d0ef0db31c1b188c5",
+    "software-build.json": "082ece9eea9a302d7f267e25649dc69792aa73dee7810868883a3dfa6783fc10",
+    "imem.hex": "fa30108465fee5747927f88c6ebb9340595d81bbdd862468f8407426b92270a6",
+    "dmem.hex": "591eb7ddfc7ae37061e60600eba5d524ff64e8aa515dde8ab41f2ea1a8154d10",
+    "expected.json": "10f47e093be9592fe2ee248bbc563ec095c0e01e7afd12a37557662f8797412d",
+    "simulation.json": "26e92f3aa7aaff8f71b865d5a7e50902eb12bf94ff17f156c6f1c19b4fbe1795",
+    "implementation_50mhz.json": "567ddce1645cc8c87808c8feef4a7e7101a902f167d853a485cd5b56f874c73d",
+    "timing_50mhz.rpt": "11fffebacb8a94ea70ac257e1e5024004ccd8cc4468c01e888d1d11e24fe7f4c",
+    "clocks_50mhz.rpt": "afb284bfb9059845a88149993476de9bac01fa384b986d1942d3a9cfba7696e0",
+    "drc_50mhz.rpt": "166964e16c7ef90d7f82d2b881673c685de9234f5f5a1704a4a99d7836224f85",
+    "bus_skew_50mhz.rpt": "485524060395cc80e315fbaa3999ca36615fa5312e025b80210247aedb27f40b",
+    "utilization_50mhz.rpt": "8746094ec3bc8bd590656c94ea29ee1d0cac3de160866ed3aaf9ac70d8c14803",
+    "checks/jtag-targets.txt": "e80ef2a65e069a4ea25ae2aed7c23dd2c5c245670db28636a6d53b67d1883f14",
+    "checks/verification-tests.txt": "81f4095c00d4e77f2f01009f890d3c3408759e4e923e12bad057551eca556796",
+    "checks/full-tests.txt": "7e7465f5c3b988b787c4d4f1ae4b08330e0e0a4a2241dea1a59dc9a2c571744b",
+    "checks/smoke-regression.json": "2b8c6506af337767b4b02709daaf37ce0fbfa5738ea4fac824d5fbb911c9bc62"
+  },
+  "bus_skew": {
+    "status": "PASS",
+    "constraints": 4,
+    "minimum_slack_ns": 19.501
+  },
+  "post_route_resources": {
+    "scope": "complete board top including PS wrapper, VIO and debug hub",
+    "lut": 10700,
+    "ff": 5146,
+    "dsp": 7,
+    "bram_tiles": 32.5
+  },
+  "inspection_script": {
+    "path": "l0/inspect_board_l0.tcl",
+    "sha256": "e73a66e5d4f6f9e01534023c1dec09b82cbbb69ebe9542959427eece4278379e"
+  }
+}

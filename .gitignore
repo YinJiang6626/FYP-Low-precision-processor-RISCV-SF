@@ -11,6 +11,7 @@
 # Tool and language products
 *.bit
 !/compiler/l0/01_test/board.bit
+!/compiler_test/l0/02_full/board.bit
 *.bin
 *.dcp
 *.jou

@@ -4,6 +4,15 @@
 
 This Final Year Project extends a frozen CV32E40P baseline with a local `DATE2020-local-v1` low-precision ABI. It implements 72 instruction forms: packed 4-bit and 2-bit arithmetic, dot/sdot operations, and two quantization forms. It does not claim binary compatibility with the paper authors' compiler or include later MAC&LOAD, NN-RF, or unequal-width dot-product extensions.
 
+**Student compiler work, full L0 (2026-12-19):** the independent C reference,
+packing, all 72 new helpers plus two legacy INT8 dot helpers, 3,070 instruction
+vectors and 135 variable-length kernel cases now pass complete-wrapper XSim.
+The final 50 MHz board image also meets timing (WNS +1.517 ns, WHS +0.010 ns);
+physical execution of this new full suite is pending a connected board.
+See the [L0 implementation and reproduction manual](l0/full/README.md) and
+[current acceptance record](compiler_test/l0/02_full/README.md), which separately
+records simulation, implementation and physical-board status.
+
 ## Architecture
 
 ```mermaid

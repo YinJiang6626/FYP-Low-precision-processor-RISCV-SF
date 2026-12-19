@@ -45,7 +45,7 @@ ALLOWED_ARTIFACTS = {
     path for path in REQUIRED_PATHS if path.startswith("artifacts/")
 }
 FORBIDDEN_SUFFIXES = {".bit", ".bin", ".dcp", ".jou", ".log", ".pb", ".pyc"}
-ALLOWED_RELEASE_FILES = {"compiler/l0/01_test/board.bit"}
+ALLOWED_RELEASE_FILES = {"compiler/l0/01_test/board.bit", "compiler_test/l0/02_full/board.bit"}
 
 
 def normalize(path: str) -> str:

@@ -1,5 +1,9 @@
 # L0 pre-board validation
 
+完整 L0 实现与操作请看 [`full/README.md`](full/README.md)，覆盖全部 72 种
+INT4/INT2 helper、INT8 对照、独立 C 参考、packing、固定向量及周期 baseline。
+下文保留此前单个 `sdotsp.n` 样例的复现方式。
+
 This directory keeps the student's L0 compiler/bootstrap work separate from the
 source-hashed historical board evidence.
 
@@ -18,7 +22,7 @@ Set-Location $repo
 ```
 
 Expected outputs are under `artifacts/l0/sdot` and `artifacts/l0/system-sim`.
-The second command must report `"status": "PASS"` before generating a board
+Use a fresh `--out` directory for each new simulation. The second command must report `"status": "PASS"` before generating a board
 bitstream or connecting the KV260.
 
 Build a self-identifying KV260 bitstream (the output directory must not exist):
@@ -42,5 +46,6 @@ result words (`65` and `0x50415353`). It also rejects stale or mismatched
 bitstreams.
 
 The verified L0 image for the current 50 MHz build is published at
-`compiler/l0/01_test/`. After future builds, copy the final `board.bit` and
+`compiler/l0/01_test/` in Git (the current workspace also has a pending move to
+`compiler_test/l0/01_test/`). After future builds, copy the final `board.bit` and
 `board.ltx` there, update its README hashes/build ID, and commit the files.

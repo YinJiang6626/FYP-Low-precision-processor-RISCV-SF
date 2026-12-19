@@ -1,0 +1,8 @@
+{
+  "scope": "native scalar C oracle and packing",
+  "status": "PASS",
+  "instruction_vectors": 3070,
+  "packing_checks": 1226,
+  "kernel_cases": 135,
+  "failures": 0
+}

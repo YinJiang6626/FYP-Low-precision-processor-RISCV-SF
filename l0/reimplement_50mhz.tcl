@@ -11,9 +11,9 @@ if {[llength $pins] != 1} {error "Ambiguous PL0 clock source: $pins"}
 set fd [open $out/clock_50mhz.xdc w]
 puts $fd "create_clock -name {$name} -period 20.000 \[get_pins {$pins}\]"
 close $fd
-add_files -fileset constrs_1 $out/clock_50mhz.xdc
-set_property used_in_synthesis false [get_files $out/clock_50mhz.xdc]
-set_property PROCESSING_ORDER LATE [get_files $out/clock_50mhz.xdc]
+add_files -fileset constrs_1 [list $out/clock_50mhz.xdc]
+set_property used_in_synthesis false [get_files [list $out/clock_50mhz.xdc]]
+set_property PROCESSING_ORDER LATE [get_files [list $out/clock_50mhz.xdc]]
 close_design
 reset_run impl_1
 launch_runs impl_1 -to_step route_design -jobs 4

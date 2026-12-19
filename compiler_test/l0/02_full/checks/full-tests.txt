@@ -1,0 +1,14 @@
+test_cycle_masks_do_not_hide_wrong_answers (test_full.FullL0.test_cycle_masks_do_not_hide_wrong_answers) ... ok
+test_fixture_identity_and_scope (test_full.FullL0.test_fixture_identity_and_scope) ... ok
+test_invalid_count_and_non_uint32 (test_full.FullL0.test_invalid_count_and_non_uint32) ... ok
+test_quant_equality_and_channel_order (test_full.FullL0.test_quant_equality_and_channel_order) ... ok
+test_reproducible_vectors (test_full.FullL0.test_reproducible_vectors) ... ok
+L0_FULL_BOARD_PASS id=1234abcd status=19 count=479 fold=b7078711 elapsed=999
+test_tcl_capture_checks_every_word_and_records_real_fields (test_full.FullL0.test_tcl_capture_checks_every_word_and_records_real_fields) ... ok
+test_tcl_capture_rejects_bad_computation (test_full.FullL0.test_tcl_capture_rejects_bad_computation) ... ok
+test_zero_or_overhead_only_timings_are_rejected (test_full.FullL0.test_zero_or_overhead_only_timings_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.679s
+
+OK
