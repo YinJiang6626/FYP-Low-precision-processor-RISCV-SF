@@ -1,0 +1,24 @@
+
+****** xsim v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Sun Dec 20 06:09:17 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/evaluation/xsim_script.tcl
+# xsim {evaluation} -testplusarg PAGE=17 -testplusarg EVENT_ID=0 -testplusarg NONCE=30001 -testplusarg MEMORY=0 -testplusarg TRIALS=1 -testplusarg EXPECTED_WORDS=722 -autoloadwcfg -tclbatch {run.tcl}
+Time resolution is 1 ps
+source run.tcl
+## run all
+CONFIG page=17 event=0 nonce=30001 memory=0 trials=1 words=722
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-Low-precision-processor-RISCV/rtl/core/cv32e40p_load_store_unit.sv:485
+WARNING: 0ns : none of the conditions were true for unique case from File:D:/project_in_process/final year project/FYP-Low-precision-processor-RISCV/rtl/core/cv32e40p_load_store_unit.sv:485
+PASS evaluation NN=1 PAGE=17 EVENT=0 MEMORY=0 replay_nonce=30002
+$finish called at time : 14918200 ns : File "D:/project_in_process/final year project/FYP-Low-precision-processor-RISCV/fpga_eval/rtl/tb_eval.sv" Line 47
+run: Time (s): cpu = 00:00:00 ; elapsed = 00:01:05 . Memory (MB): peak = 263.723 ; gain = 0.000
+## quit
+INFO: Simulation Memory Usage: 33844 KB (Peak: 33844 KB)
+INFO: Simulation CPU Usage: 64296 ms
+INFO: [Common 17-206] Exiting xsim at Sun Dec 20 06:10:23 2026...

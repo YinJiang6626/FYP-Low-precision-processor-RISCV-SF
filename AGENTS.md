@@ -13,6 +13,7 @@ The user authorizes autonomous branch management for the development work they r
 - L2 branch: `codex/l2-clang-intrinsics`, created directly from that L1 baseline. Preserve published L1 sources and evidence; implement L2 under `compiler/l2` and `compiler_test/l2`.
 - L2 accepted baseline: `4e1144e6e865d439d11d1f655a4561bc2660e389`.
 - FPGA comparison platform: `codex/fpga-comparison-platform`, based on that L2 commit. Keep all published L0/L1/L2 files byte-identical; put the new platform under `fpga_eval`.
+- Preparation optimization: `codex/fpga-preparation-optimization`, based on accepted platform commit `37ff8e9160aa44166d05eb09e2a1deae6d53168f`. Preserve `fpga_eval` and `fpga_eval_results` byte-identically, in addition to L0/L1/L2; implement and publish the new work under `fpga_opt` and `fpga_opt_results`.
 - Keep L0 history intact. Put L1 assembler/disassembler work and later L1 fixes on the L1 branch. Use a separate L0 fix branch if L0 itself needs a correction.
 - Merge into `main` when the user requests integration; do not treat a request to develop the next stage as an instruction to merge.
 - Inspect branch, status, staged diff and upstream before commits or pushes. Stage intended paths explicitly and leave unrelated existing changes alone.

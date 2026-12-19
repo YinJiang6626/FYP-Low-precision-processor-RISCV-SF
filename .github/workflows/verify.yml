@@ -42,6 +42,14 @@ jobs:
           python fpga_eval/run_host.py --firmware artifacts/fpga_eval/ci-firmware --out artifacts/fpga_eval/ci-host
       - name: Recompute published FPGA comparison evidence
         run: python fpga_eval/audit.py
+      - name: Check optimized preparation, tails, alignment and fair pairing
+        run: python -m unittest discover -s fpga_opt/tests -v
+      - name: Execute optimized and historical kernels against Python gold
+        run: |
+          python fpga_opt/build.py --host --out artifacts/fpga_opt/ci-firmware
+          python fpga_opt/run_host.py --firmware artifacts/fpga_opt/ci-firmware --out artifacts/fpga_opt/ci-host
+      - name: Recompute optimization RTL and routed evidence
+        run: python fpga_opt/audit_opt.py
       - name: Check tracked public boundary
         run: python scripts/check_public_repository.py --index
       - name: Audit published physical captures and recalculate metrics

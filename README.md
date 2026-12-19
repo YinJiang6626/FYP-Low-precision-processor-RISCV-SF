@@ -87,6 +87,12 @@ Adjust the local tool paths in the scripts for another machine. The shared FPGA-
 
 ## Results
 
+**Preparation optimization:** the [follow-up experiment](fpga_opt/README.md)
+retains historical paths in a common ELF, fuses checked packing/transpose/im2col,
+tiles GEMM and adds fair raw-input scalar and stronger existing INT8 baselines.
+See the [Chinese cause analysis and measured results](fpga_opt_results/分析与结果_zh.md).
+Physical execution and power for this experiment remain `NOT_RUN`.
+
 **L2-based FPGA comparison platform:** the new [evaluation workflow](fpga_eval/README.md)
 uses one common ELF across frozen baseline, disabled-overlay control and NN cores.
 The [acceptance packet](fpga_eval_results/README.md) contains complete 277-case host

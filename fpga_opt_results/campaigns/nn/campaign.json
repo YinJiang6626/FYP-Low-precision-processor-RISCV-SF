@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "plan_id": "fda35a12b949eb079d11bd67f14cd77897426773139e3c27eb21a3673229ccd0",
+  "config": "nn",
+  "firmware_sha256": "7c5c0634de8821d09b2d2d2829e8fe6194051148440641b84c5282ccd4d8288f",
+  "planned": 22,
+  "runs": [
+    {
+      "path": "D:\\feval\\opt-nn\\job-0",
+      "page": 0,
+      "event": 0,
+      "memory": 0,
+      "trials": 3
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-1",
+      "page": 17,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-2",
+      "page": 35,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-3",
+      "page": 8,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-4",
+      "page": 25,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-5",
+      "page": 43,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-6",
+      "page": 12,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-7",
+      "page": 30,
+      "event": 0,
+      "memory": 0,
+      "trials": 3
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-8",
+      "page": 47,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-9",
+      "page": 15,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-10",
+      "page": 32,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-11",
+      "page": 50,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-12",
+      "page": 16,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-13",
+      "page": 34,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-14",
+      "page": 52,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-15",
+      "page": 32,
+      "event": 2,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-16",
+      "page": 52,
+      "event": 5,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-17",
+      "page": 30,
+      "event": 0,
+      "memory": 768,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-18",
+      "page": 52,
+      "event": 0,
+      "memory": 771,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-19",
+      "page": 33,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-20",
+      "page": 51,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    },
+    {
+      "path": "D:\\feval\\opt-nn\\job-21",
+      "page": 26,
+      "event": 0,
+      "memory": 0,
+      "trials": 1
+    }
+  ]
+}

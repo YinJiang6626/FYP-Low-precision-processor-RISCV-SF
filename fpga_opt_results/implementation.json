@@ -1,0 +1,80 @@
+{
+  "scope": "full-board matched harness; not core-only area",
+  "builds": [
+    {
+      "config": "baseline",
+      "clock_mhz": 50,
+      "status": "PASS",
+      "scope": "full KV260 board including matched PS/VIO/capture/monitor",
+      "build_id": "60cc1202",
+      "power_measured": "NOT_RUN",
+      "physical_execution": "NOT_RUN",
+      "period_ns": 20.0,
+      "wns_ns": 4.601,
+      "whs_ns": 0.018,
+      "drc_errors": 0,
+      "lut_primitives": 11444,
+      "ff_primitives": 5892,
+      "bram36": 36,
+      "bram18": 0,
+      "dsp": 7,
+      "power_scope": "vectorless_estimate_only",
+      "bram_tiles": 36.0,
+      "timing_met": true
+    },
+    {
+      "config": "nn",
+      "clock_mhz": 50,
+      "status": "PASS",
+      "scope": "full KV260 board including matched PS/VIO/capture/monitor",
+      "build_id": "81135c5a",
+      "power_measured": "NOT_RUN",
+      "physical_execution": "NOT_RUN",
+      "period_ns": 20.0,
+      "wns_ns": 1.052,
+      "whs_ns": 0.014,
+      "drc_errors": 0,
+      "lut_primitives": 12812,
+      "ff_primitives": 6111,
+      "bram36": 36,
+      "bram18": 0,
+      "dsp": 7,
+      "power_scope": "vectorless_estimate_only",
+      "bram_tiles": 36.0,
+      "timing_met": true
+    }
+  ],
+  "area_comparisons": [
+    {
+      "clock_mhz": 50,
+      "lut_primitive_ratio": 1.1195386228591402,
+      "ff_primitive_ratio": 1.0371690427698574,
+      "bram_tile_delta": 0.0,
+      "dsp_delta": 0
+    }
+  ],
+  "highest_tested_passing_nn_mhz": 50,
+  "fmax": "NOT_ESTABLISHED; passing one clock bin or period-minus-WNS is not a frequency sweep",
+  "vectorless_power": "ESTIMATE_ONLY; original report retained, no measured energy derived",
+  "firmware": {
+    "elf_sha256": "7c5c0634de8821d09b2d2d2829e8fe6194051148440641b84c5282ccd4d8288f",
+    "section_bytes": {
+      ".vectors": 128,
+      ".init": 98,
+      ".debug": 4,
+      ".debug_exception": 4,
+      ".text": 36368,
+      ".rodata": 8320,
+      ".signature": 16384,
+      ".bss": 30464
+    },
+    "function_symbol_bytes": {
+      "fyp_nn_dot_packed": 206,
+      "sw_dot_packed": 240,
+      "fyp_nn_gemm_packed": 266,
+      "sw_gemm_packed": 266,
+      "eval_legacy_step": 6
+    },
+    "symbol_scope": "standalone symbol bytes, excluding shared callees; all configurations execute one common ELF"
+  }
+}

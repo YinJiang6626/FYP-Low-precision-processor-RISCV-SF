@@ -1,0 +1,312 @@
+{
+  "status": "PASS",
+  "base_commit": "37ff8e9160aa44166d05eb09e2a1deae6d53168f",
+  "suite_id": "16d15803",
+  "firmware_sha256": "7c5c0634de8821d09b2d2d2829e8fe6194051148440641b84c5282ccd4d8288f",
+  "sources_sha256": {
+    "compiler/l2/elf.py": "7743e25a2cfec26fe7737b60ca56cf73c00aa015b5f30e584966b951c7f9e65d",
+    "fpga_eval/audit.py": "fa176b67439008d1626fbd75a1f5936e87de297ba4080e3830e63cd76eeec875",
+    "fpga_eval/build_board.py": "d7138415b5a2434a4756db359ad7739aab18b13a6594a5ad97498ef8535d2d2c",
+    "fpga_eval/common.py": "e415d43ed65e00f63775ad9761e9ba9b70de2293b01105bf27db198526579e1c",
+    "fpga_eval/generate.py": "1651bb91094d7742869ecf81fa3e6311373f426d960c562bb51f36ee4ea07b58",
+    "fpga_eval/implementation.py": "ac5b37bc54bb1c19e751ffcb55eb2169f24eb4079b622eef6441c0121b8cade9",
+    "fpga_eval/model.py": "b09c813564a073b7a41eb889dd8abb839e95069bb12655c5b4295655dd42eea6",
+    "fpga_eval/results.py": "2e544bef791c1059f6f1f7188007faf441e12ac561fde943a97a92b94de9f457",
+    "fpga_eval/simulate.py": "501ca17d9bbb4ddec79970f1366426beaf98b336fed41e56716d906a7cf0a04e",
+    "fpga_opt/analyze_opt.py": "2f2a9cba65e6afd50b763739fe12778f941dca5b77f541198464081fe25e45c0",
+    "fpga_opt/audit_opt.py": "c19d37f3123c4c8d85f72ba4e2895b959fff25dc9bdf8fcd1bfb83192217bfbe",
+    "fpga_opt/build.py": "4f371de68facfa77989b6da4633f1c3424f6bddee4236e118e4859fc80fd1dd4",
+    "fpga_opt/experiment.py": "c56d98281cbf22514b88da2dac183d0588064e516d5eab4d8fdc98b391859bae",
+    "fpga_opt/kernels.c": "11b29df64aa330002e8b80d6beea3bce71b492b45da6b1269c1af6a7a4d9a607",
+    "fpga_opt/kernels.h": "ed0562e810a6c17431e94e77af61949187f6155ee0af4b78b1dee771ed0dc2f2",
+    "fpga_opt/plot_opt.py": "fcc487f687836a99c73f1ffa88e562002aea2dab8e26de684e6bd1868c865108",
+    "fpga_opt/protocol.py": "e781a5818fab208489fdfa21a54d13217793f54bc0cc533b13a4b5fd3e5bf769",
+    "fpga_opt/publish_opt.py": "a0d6f36fd035f073d8c3aeeb0c50c4bc84326c3f24b5909dbb30dc7b405e40e6",
+    "fpga_opt/README.md": "f505f6c8bb0d9f5198875844649116c45fd165b598638e7f5b5c0e202dbb18f2",
+    "fpga_opt/run_board.py": "42100d7b2a5a370b1af6087dfb2d3d0167acf1f541ec92438a1d397c061371dc",
+    "fpga_opt/run_host.py": "ccbb708d7a02b688256dc32068f9f229632c66e9c14932a5570184dd0d5dfa4b",
+    "fpga_opt/run_rtl.py": "98ff74d6c6412e1ed6e89781901bc42aeaa410e62eb7d984ed5ce975b5e9b607",
+    "fpga_opt/suite.c": "e5910de7f375ff56a92845d71a8c46db5d18b116ae202438afc5516f69704727",
+    "fpga_opt/support.py": "b3963b20326f33e9c9fc1fc8c09c84737e0027d6eaf8c51dec40a332a2d745bc",
+    "fpga_opt/tests/test_kernels.py": "3b3c786ae3d044c6032a2f0c2c08f41c5ea2cd9b6be533d6c5fc9e7e7bfa6865",
+    "fpga_opt/tests/test_matching.py": "43b8644135bc91afd5f6adcfb403fc69071b1dedb824c42d0eddbe715ccd956a",
+    "verification/manifests/xpulpnn_isa.json": "dcfeafb93908f92bf8e1bf069a735b4e3f91a4057d8ba7e13536bfdbfb3e60c2",
+    "verification/model/isa.py": "52087c3d5df5ff956b9b488a354cbc74a390492078752af86ce566892852b064",
+    "verification/model/kernels.py": "fa8068bb2cf75ba2e25fce3ac9a1fa670fcb3bf9b2a5ac98f16b82dc7b5b867a",
+    "verification/model/packed.py": "741e29a2ef4f1a7c9a4e8976cfa5fc5f711a4ee65a84c640fe073b52f4a49e45",
+    "verification/model/quant.py": "9a7d66c8ca9395aeb41785dcb7061f707a8cb67713b2a057a9711a13ff1aca8f"
+  },
+  "runs": [
+    {
+      "path": "runs/baseline-00",
+      "original_path": "D:\\feval\\opt-baseline\\job-0",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-01",
+      "original_path": "D:\\feval\\opt-baseline\\job-1",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-02",
+      "original_path": "D:\\feval\\opt-baseline\\job-2",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-03",
+      "original_path": "D:\\feval\\opt-baseline\\job-3",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-04",
+      "original_path": "D:\\feval\\opt-baseline\\job-4",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-05",
+      "original_path": "D:\\feval\\opt-baseline\\job-5",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-06",
+      "original_path": "D:\\feval\\opt-baseline\\job-6",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-07",
+      "original_path": "D:\\feval\\opt-baseline\\job-7",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-08",
+      "original_path": "D:\\feval\\opt-baseline\\job-8",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-09",
+      "original_path": "D:\\feval\\opt-baseline\\job-9",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-10",
+      "original_path": "D:\\feval\\opt-baseline\\job-10",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-11",
+      "original_path": "D:\\feval\\opt-baseline\\job-11",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-12",
+      "original_path": "D:\\feval\\opt-baseline\\job-12",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-13",
+      "original_path": "D:\\feval\\opt-baseline\\job-13",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-14",
+      "original_path": "D:\\feval\\opt-baseline\\job-14",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-15",
+      "original_path": "D:\\feval\\opt-baseline\\job-15",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-16",
+      "original_path": "D:\\feval\\opt-baseline\\job-16",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-17",
+      "original_path": "D:\\feval\\opt-baseline\\job-17",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-18",
+      "original_path": "D:\\feval\\opt-baseline\\job-18",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-19",
+      "original_path": "D:\\feval\\opt-baseline\\job-19",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-20",
+      "original_path": "D:\\feval\\opt-baseline\\job-20",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/baseline-21",
+      "original_path": "D:\\feval\\opt-baseline\\job-21",
+      "config": "baseline"
+    },
+    {
+      "path": "runs/nn-00",
+      "original_path": "D:\\feval\\opt-nn\\job-0",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-01",
+      "original_path": "D:\\feval\\opt-nn\\job-1",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-02",
+      "original_path": "D:\\feval\\opt-nn\\job-2",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-03",
+      "original_path": "D:\\feval\\opt-nn\\job-3",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-04",
+      "original_path": "D:\\feval\\opt-nn\\job-4",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-05",
+      "original_path": "D:\\feval\\opt-nn\\job-5",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-06",
+      "original_path": "D:\\feval\\opt-nn\\job-6",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-07",
+      "original_path": "D:\\feval\\opt-nn\\job-7",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-08",
+      "original_path": "D:\\feval\\opt-nn\\job-8",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-09",
+      "original_path": "D:\\feval\\opt-nn\\job-9",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-10",
+      "original_path": "D:\\feval\\opt-nn\\job-10",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-11",
+      "original_path": "D:\\feval\\opt-nn\\job-11",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-12",
+      "original_path": "D:\\feval\\opt-nn\\job-12",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-13",
+      "original_path": "D:\\feval\\opt-nn\\job-13",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-14",
+      "original_path": "D:\\feval\\opt-nn\\job-14",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-15",
+      "original_path": "D:\\feval\\opt-nn\\job-15",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-16",
+      "original_path": "D:\\feval\\opt-nn\\job-16",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-17",
+      "original_path": "D:\\feval\\opt-nn\\job-17",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-18",
+      "original_path": "D:\\feval\\opt-nn\\job-18",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-19",
+      "original_path": "D:\\feval\\opt-nn\\job-19",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-20",
+      "original_path": "D:\\feval\\opt-nn\\job-20",
+      "config": "nn"
+    },
+    {
+      "path": "runs/nn-21",
+      "original_path": "D:\\feval\\opt-nn\\job-21",
+      "config": "nn"
+    },
+    {
+      "path": "runs/control-00",
+      "original_path": "D:\\feval\\opt-control\\job-0",
+      "config": "control"
+    },
+    {
+      "path": "runs/control-01",
+      "original_path": "D:\\feval\\opt-control\\job-1",
+      "config": "control"
+    },
+    {
+      "path": "runs/control-02",
+      "original_path": "D:\\feval\\opt-control\\job-2",
+      "config": "control"
+    }
+  ],
+  "campaigns": [
+    "campaigns/baseline/campaign.json",
+    "campaigns/nn/campaign.json",
+    "campaigns/control/campaign.json"
+  ],
+  "boards": [
+    {
+      "path": "boards/baseline-50",
+      "original_path": "D:\\feval\\ob50",
+      "omitted_outputs": {
+        "board.bit": "923e735b67a0199af280f9719e3a4ef01650f6e4c4690dbfacb59cec8e33e71c",
+        "routed.dcp": "5d7bccae3de838ffc3285b08029d8a7e4dac4fba73fd41421cfdb0913a370b54"
+      }
+    },
+    {
+      "path": "boards/nn-50",
+      "original_path": "D:\\feval\\on50",
+      "omitted_outputs": {
+        "board.bit": "78cd6fe5ba343b20690855acbe3f801971b53e5a837ad5b576e9fca13af2cb9b",
+        "routed.dcp": "411faf4593b4ff28a711f5e1e14bcd663257e0d5057bcbd7a8320611ebd75bfd"
+      }
+    }
+  ],
+  "coverage": {
+    "cases": 105,
+    "observed_cases": 35,
+    "runs": 47,
+    "records": 1648,
+    "unsupported": 182,
+    "passing_pairs": 423,
+    "missing_pairs": 3357
+  },
+  "physical": "NOT_RUN",
+  "power": "NOT_RUN",
+  "fmax": "NOT_ESTABLISHED",
+  "binary_policy": "bit/DCP/simulator binaries omitted; original paths and hashes retained"
+}
