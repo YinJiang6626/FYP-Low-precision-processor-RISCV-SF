@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "source": "D:\\project_in_process\\llvm-l1\\source",
+  "build": "D:\\project_in_process\\llvm-l1\\build",
+  "upstream_commit": "2078da43e25a4623cab2d0d60decddf709aaea28",
+  "patch_sha256": "6186f915f3afc3c5848d16217d18574619c6d7e1f2fe85845f8b41a7d75f0eaa",
+  "command": [
+    "D:\\AMD\\AMDDesignTools\\2026.2\\tps\\win64\\cmake-4.0.1\\bin\\cmake.exe",
+    "-S",
+    "D:\\project_in_process\\llvm-l1\\source\\llvm",
+    "-B",
+    "D:\\project_in_process\\llvm-l1\\build",
+    "-G",
+    "Ninja",
+    "-DCMAKE_MAKE_PROGRAM=D:\\AMD\\AMDDesignTools\\2026.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\ninja.exe",
+    "-DCMAKE_C_COMPILER=D:\\AMD\\AMDDesignTools\\2026.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\gcc.exe",
+    "-DCMAKE_CXX_COMPILER=D:\\AMD\\AMDDesignTools\\2026.2\\tps\\mingw\\10.0.0\\win64.o\\nt\\bin\\g++.exe",
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DCMAKE_C_FLAGS_RELEASE=-O2 -DNDEBUG",
+    "-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG",
+    "-DLLVM_TARGETS_TO_BUILD=RISCV",
+    "-DLLVM_DEFAULT_TARGET_TRIPLE=riscv32-unknown-elf",
+    "-DLLVM_ENABLE_PROJECTS=",
+    "-DLLVM_ENABLE_RUNTIMES=",
+    "-DLLVM_INCLUDE_TESTS=OFF",
+    "-DLLVM_INCLUDE_BENCHMARKS=OFF",
+    "-DLLVM_INCLUDE_EXAMPLES=OFF",
+    "-DLLVM_INCLUDE_DOCS=OFF",
+    "-DLLVM_BUILD_UTILS=ON",
+    "-DLLVM_ENABLE_ASSERTIONS=ON",
+    "-DLLVM_ENABLE_ZLIB=OFF",
+    "-DLLVM_ENABLE_ZSTD=OFF",
+    "-DLLVM_ENABLE_LIBXML2=OFF",
+    "-DLLVM_ENABLE_LIBEDIT=OFF",
+    "-DLLVM_ENABLE_TERMINFO=OFF",
+    "-DLLVM_VERSION_SUFFIX=-fypnn-l1",
+    "-DLLVM_PARALLEL_LINK_JOBS=1",
+    "-DLLVM_PARALLEL_TABLEGEN_JOBS=1",
+    "-DPython3_EXECUTABLE=C:\\Users\\CEG\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-DCMAKE_EXE_LINKER_FLAGS=-static",
+    "-DLLVM_TABLEGEN=D:\\AMD\\AMDDesignTools\\2026.2\\tps\\win64\\clangd-21.1.8\\bin\\llvm-tblgen.exe"
+  ],
+  "host_cxx": "g++.exe (MinGW-W64 x86_64-msvcrt-posix-seh, built by Brecht Sanders) 9.5.0",
+  "bootstrap_tablegen": {
+    "path": "D:\\AMD\\AMDDesignTools\\2026.2\\tps\\win64\\clangd-21.1.8\\bin\\llvm-tblgen.exe",
+    "sha256": "e5c075b7916fe4372ba3fc154dfab14c7bb7cf4ea16aee2d2b1fd161ee2b0953",
+    "version": [
+      "LLVM (http://llvm.org/):",
+      "  LLVM version 21.1.8",
+      "  Optimized build."
+    ]
+  },
+  "tools": {
+    "llvm-mc": {
+      "sha256": "5940f166468a81efdf3c9e13d6f33ea86b354f2bc757cef7acbae4574d0fa25e",
+      "version": [
+        "LLVM (http://llvm.org/):",
+        "  LLVM version 21.1.8-fypnn-l1",
+        "  Optimized build with assertions."
+      ]
+    },
+    "llvm-objdump": {
+      "sha256": "f44c2306e40db12ba72a41f3bb869dc0aabb69d6e64bb896a48858571afff9ba",
+      "version": [
+        "LLVM (http://llvm.org/):",
+        "  LLVM version 21.1.8-fypnn-l1",
+        "  Optimized build with assertions."
+      ]
+    },
+    "llvm-readobj": {
+      "sha256": "14d8af3fe2d1191c0f248f0ce4755a5bb66cb565e8c09a9a8217dbe36576f290",
+      "version": [
+        "LLVM (http://llvm.org/):",
+        "  LLVM version 21.1.8-fypnn-l1",
+        "  Optimized build with assertions."
+      ]
+    },
+    "FileCheck": {
+      "sha256": "50e9d2344e0cffe10cc295e9b1a1c12605682136dc789181fe6e5e950f2ad224",
+      "version": [
+        "LLVM (http://llvm.org/):",
+        "  LLVM version 21.1.8-fypnn-l1",
+        "  Optimized build with assertions."
+      ]
+    }
+  }
+}

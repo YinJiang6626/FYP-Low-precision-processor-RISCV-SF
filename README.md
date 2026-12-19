@@ -13,6 +13,12 @@ See the [L0 implementation and reproduction manual](l0/full/README.md) and
 [current acceptance record](compiler_test/l0/02_full/README.md), which separately
 records simulation, implementation and physical-board status.
 
+**L1 assembler/disassembler (LLVM 21.1.8):** the local `+xfypnn` extension
+recognizes all 72 new forms and two legacy INT8 dot forms as `xpulpnn.*`
+mnemonics. All 3,922 encoding/register cases match L0 `.insn` bytes; the
+bare-metal mnemonic example also passes complete-wrapper XSim. See the
+[implementation guide](compiler/l1/README.md) and [acceptance evidence](compiler_test/l1/README.md).
+
 ## Architecture
 
 ```mermaid

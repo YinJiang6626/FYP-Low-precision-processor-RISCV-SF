@@ -1,0 +1,4 @@
+'+xfypnn' is not a recognized feature for this target (ignoring feature)
+D:\project_in_process\final year project\FYP-Low-precision-processor-RISCV\artifacts\l1\mc\stock_probe.s:1:1: error: unrecognized instruction mnemonic
+xpulpnn.sdotsp.n a0, a1, a2
+^

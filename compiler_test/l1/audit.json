@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "scope": "offline recomputation of published L1 evidence",
+  "forms": 74,
+  "matrix_cases": 3922,
+  "mc_groups": 16,
+  "l0_elf_sites": 80,
+  "smoke_words": [
+    65,
+    1346458451
+  ],
+  "smoke_cycles": 83,
+  "physical_board": "NOT_RUN"
+}
