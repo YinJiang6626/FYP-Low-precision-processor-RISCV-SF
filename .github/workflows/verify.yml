@@ -34,6 +34,12 @@ jobs:
         run: python compiler/l2/run_host.py --cc gcc --out artifacts/l2/ci-host
       - name: Recompute published L2 compiler and RTL evidence
         run: python compiler/l2/audit.py
+      - name: Check FPGA comparison protocol and matching rules
+        run: python -m unittest discover -s fpga_eval/tests -v
+      - name: Execute the common FPGA firmware against Python gold
+        run: |
+          python fpga_eval/build_sw.py --host --tier standard --out artifacts/fpga_eval/ci-firmware
+          python fpga_eval/run_host.py --firmware artifacts/fpga_eval/ci-firmware --out artifacts/fpga_eval/ci-host
       - name: Check tracked public boundary
         run: python scripts/check_public_repository.py --index
       - name: Audit published physical captures and recalculate metrics

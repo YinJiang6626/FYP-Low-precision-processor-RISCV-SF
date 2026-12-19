@@ -27,6 +27,7 @@ xsim.dir/
 /artifacts/l0/
 /artifacts/l1/
 /artifacts/l2/
+/artifacts/fpga_eval/
 /vivado_featurestore.json
 
 # Generated release archives and local delivery probes
