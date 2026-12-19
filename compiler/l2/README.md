@@ -5,9 +5,11 @@ L2 starts at L1 commit `5d9cbeda781de0aa5572fb1cff6665612b5fd5b4` on
 The extension remains the project-owned **DATE2020-local-v1**, LLVM feature
 `+xfypnn`, ISA spelling `xfypnn1p0`, RV32 ILP32 little endian.
 
-Development status: portable C golden validation passes; the first complete
-Clang build and real target validation are in progress. This is not yet an L2
-acceptance packet. The final results belong in `compiler_test/l2`.
+Compiler validation: **PASS**, 12 groups including O0/O2/O3, 148 independent
+feature-negative compilations, opt/llc and three lit tests. Portable C and the
+Clang-generated bare-metal suite pass independent Python gold. The accepted RTL
+image, signatures and 828 timing records are in [the L2 packet](../../compiler_test/l2/README.md).
+Physical board execution remains **NOT_RUN**.
 
 This stage adds Clang builtins, typed LLVM IR intrinsics and SelectionDAG patterns
 for all 72 INT4/INT2 forms plus the two existing signed INT8 dot forms. It uses
@@ -87,6 +89,8 @@ For a Clang host compiler that defaults to MSVC, `--host-target
 x86_64-w64-windows-gnu --host-runtime-bin <MinGW bin>` selects MinGW and its
 runtime; `--cc` and `--cxx` may both name clang.exe. `--host-opt O1` reduces
 compiler build time; it does not change the tested RV32 program's optimization.
+Use `--host-emulated-tls` when linking with a MinGW runtime configured for
+emulated thread-local storage (including the local GCC 9.5 runtime).
 
 ```sh
 python compiler/l2/build.py --work /path/to/llvm-l2 --jobs 4
@@ -97,6 +101,8 @@ python compiler/l2/build_target.py --work /path/to/llvm-l2 \
   --prefix riscv64-unknown-elf- --out artifacts/l2/target
 python l0/run_system_l0.py --image-dir artifacts/l2/target \
   --out artifacts/l2/system-sim --vivado-bin /path/to/Vivado/bin --max-cycles 30000000
+python compiler/l2/publish.py --work /path/to/llvm-l2
+python compiler/l2/audit.py
 ```
 
 Choose fresh output directories for compiler/target runs. The host suite executes
@@ -110,8 +116,11 @@ qnt memory ordering. `suite.c` exercises independent L0 Python golden vectors,
 packing, variable-length kernels, GEMM, requantization, input errors, live
 accumulators and threshold mutation. Benchmark signatures retain raw cycles and
 checksums for builtin/scalar and prepacked/runtime preparation separately.
+Packing and unpacking process complete words with a bounded lane loop; they
+avoid division/remainder for each element. Packing still validates every input
+before writing any output. This cost is included in preparation measurements.
 Instruction wrappers in the RTL image are compiled with five allocatable
-registers and the machine verifier to exercise accumulator copies and spills;
+registers and the machine verifier to exercise constrained allocation and accumulator copies;
 the measured kernels use normal allocation. Offline `audit.py` recomputes the
 golden signature, ELF opcodes, ROM bytes and cycle report, and checks source and
 tool identities. Published simulation evidence is an execution record rather

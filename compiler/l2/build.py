@@ -29,6 +29,7 @@ def main():
     p.add_argument('--host-target',help='optional Clang host target, e.g. x86_64-w64-windows-gnu')
     p.add_argument('--host-runtime-bin',type=Path,help='host runtime/linker directory added to PATH')
     p.add_argument('--host-opt',choices=['O1','O2'],default='O2')
+    p.add_argument('--host-emulated-tls',action='store_true',help='match MinGW runtimes built with emulated TLS')
     a=p.parse_args();work=a.work.resolve();source,patch=prepare(work);build=work/'build'
     build.mkdir(parents=True,exist_ok=True)
     cmake=resolve(a.cmake,'cmake',AMD/'tps/win64/cmake-4.0.1/bin/cmake.exe')
@@ -41,6 +42,7 @@ def main():
     if a.host_target:
         cflags+=' --target='+a.host_target+' -pthread'
         cxxflags=cflags+' --driver-mode=g++'
+    if a.host_emulated_tls:cflags+=' -femulated-tls';cxxflags+=' -femulated-tls'
     command=[cmake,'-S',str(source/'llvm'),'-B',str(build),'-G','Ninja',
              '-DCMAKE_MAKE_PROGRAM='+ninja,'-DCMAKE_C_COMPILER='+cc,'-DCMAKE_CXX_COMPILER='+cxx,
              '-DCMAKE_BUILD_TYPE=Release','-DCMAKE_C_FLAGS_RELEASE='+cflags,'-DCMAKE_CXX_FLAGS_RELEASE='+cxxflags,

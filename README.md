@@ -19,6 +19,16 @@ mnemonics. All 3,922 encoding/register cases match L0 `.insn` bytes; the
 bare-metal mnemonic example also passes complete-wrapper XSim. See the
 [implementation guide](compiler/l1/README.md) and [acceptance evidence](compiler_test/l1/README.md).
 
+**L2 C API and compiler integration (LLVM/Clang 21.1.8):** all 74 forms have
+typed Clang builtins, LLVM intrinsics and SelectionDAG patterns. A common C API
+selects builtins or portable scalar C. Signed INT8/INT4/INT2 dot and small GEMM
+kernels, checked packing and separate requantization are validated against
+independent Python gold and complete-wrapper RTL. Codegen checks cover O0/O2/O3,
+feature/type diagnostics, constrained register allocation and qnt memory ordering.
+The 51-case benchmark matrix retains 828 records with three trials, packing
+costs and scalar comparisons. Physical L2 execution is `NOT_RUN`. See the
+[L2 guide](compiler/l2/README.md) and [compiler/RTL evidence](compiler_test/l2/README.md).
+
 ## Architecture
 
 ```mermaid
@@ -45,6 +55,8 @@ Each 32-bit packed word has eight Q4 lanes or sixteen Q2 lanes. A quantization i
 | [`scripts`](scripts) | Vivado project and OOC implementation Tcl scripts |
 | [`docs`](docs) | Design ABI, paper analysis, test index and final report |
 | [`vendor/cv32e40p`](vendor/cv32e40p) | Frozen upstream source and provenance manifest |
+| [`compiler`](compiler) | Staged student compiler sources and reproducible LLVM/Clang patches |
+| [`compiler_test`](compiler_test) | Frozen L0/L1/L2 acceptance images, reports and offline audits |
 | [`artifacts`](artifacts) | Compact evidence, fixed benchmark ROM and result summaries |
 
 The original [`FYP.xpr`](FYP.xpr) is retained as a baseline reference. Its recorded SHA-256 is `9d348bcda279dbd563006ed12d1ae816f06b0ff66022e54145c753f7af3f0e82`. It deliberately preserves the original machine-specific source references, so it is provenance rather than a portable project file; use the RTL, scripts, and verification environment to reproduce the work on a new machine. Generated Vivado caches, checkpoints and simulation logs are intentionally not versioned.

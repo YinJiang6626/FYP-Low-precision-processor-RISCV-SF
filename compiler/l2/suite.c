@@ -50,7 +50,7 @@ static void instructions(void) {
   for(unsigned f=0;f<74;++f) {
     group g={0};
     for(unsigned j=0;j<forms[f].count;++j) {
-      const l2_vector *v=&vectors[forms[f].start+j];
+      const l2_vector *v=&vectors[vector_ids[forms[f].start+j]];
       if(forms[f].op==18) init_tables(forms[f].w,v->acc);
       record(&g,l2_execute(f,v->a,v->b,v->acc,tables),v->expected);
     }

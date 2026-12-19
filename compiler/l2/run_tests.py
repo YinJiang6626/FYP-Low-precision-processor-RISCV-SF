@@ -81,8 +81,16 @@ def run(work,out):
         write(out/'direct.c','\n'.join(direct)+'\n')
         for label,extra in [('disabled',['-Xclang','-target-feature','-Xclang','-xfypnn']),
                             ('rv64',['--target=riscv64-unknown-elf','-march=rv64imc_zicsr_xfypnn1p0','-mabi=lp64'])]:
-            p=invoke([ts['clang'],*flags(),*extra,'-ferror-limit=0','-S','-emit-llvm',out/'direct.c','-o',out/(label+'.ll')],label,False)
-            if len(re.findall(r'error:.*requires',p.stderr))!=74:raise ValueError('incomplete feature diagnostics: '+label)
+            # CodeGen stops after the first feature error in a translation unit.
+            # Compile one TU per builtin so every form is actually checked.
+            diagnostics=[]
+            for f,line in zip(forms(),direct):
+                n=ident(f);path=out/('direct_'+n+'.c');write(path,line+'\n')
+                p=invoke([ts['clang'],*flags(),*extra,'-S','-emit-llvm',path,'-o',out/(label+'_'+n+'.ll')],label+'_'+n,False)
+                if "error: '__builtin_riscv_xfypnn_"+n+"' needs target feature" not in p.stderr:
+                    raise ValueError('missing feature diagnostic: '+label+'/'+n)
+                diagnostics.append(p.stderr)
+            write(out/(label+'.stderr.txt'),'\n'.join(diagnostics))
             accept(label+'_74_rejected')
         write(out/'wrong.c','unsigned f(unsigned a) { return __builtin_riscv_xfypnn_sdotsp_n(a,a); }\nunsigned g(unsigned a) { return __builtin_riscv_xfypnn_qnt_n(a,a); }\n')
         p=invoke([ts['clang'],*flags(),'-Werror','-fsyntax-only',out/'wrong.c'],'wrong_types',False)
@@ -102,8 +110,10 @@ def run(work,out):
         import sys
         env['FYP_L2_TOOLS']=str(ts['clang'].parent);env['FYP_L2_LIT_OUT']=str(out/'lit')
         invoke([sys.executable,work/'source/llvm/utils/lit/lit.py','-v',HERE/'tests'],'lit')
-        accept('lit_frontend_and_memory_tests',tests=2)
+        accept('lit_frontend_and_memory_tests',tests=3)
         meta['status']='PASS'
+    except Exception as error:
+        meta.update(status='FAIL',error=str(error));raise
     finally:
         meta['tools_sha256']={n:sha(p) for n,p in ts.items()};write(out/'result.json',json.dumps(meta,indent=2)+'\n')
     return meta

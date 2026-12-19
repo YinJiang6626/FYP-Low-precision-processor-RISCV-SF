@@ -9,6 +9,11 @@ from generate import HERE,ROOT,forms
 from fixtures import expected,fold
 from elf import ELF,check_wrappers,instructions
 
+def summary(result):
+    compact={k:v for k,v in result.items() if k!='benchmarks'}
+    compact.update(benchmark_cases=len(result['benchmarks']['rows']),timing_records=len(result['benchmarks']['records']))
+    return compact
+
 def benchmark_report(spec,actual):
     records=[];cases={}
     for b in spec['benchmarks']:
@@ -79,7 +84,10 @@ def audit(directory):
     for name in ['fallback.o','disabled-fallback.o']:
         if any(v&127==123 for v in instructions(ELF(cg/name).text())):raise ValueError('fallback contains extension')
     for name in ['disabled','rv64']:
-        if len(re.findall(r'error:.*requires',(cg/(name+'.stderr.txt')).read_text()))!=74:raise ValueError('negative diagnostics incomplete')
+        diagnostics=(cg/(name+'.stderr.txt')).read_text()
+        actual_names=re.findall(r"error: '(__builtin_riscv_xfypnn_\w+)' needs target feature",diagnostics)
+        wanted={'__builtin_riscv_xfypnn_'+f['name'].replace('.','_') for f in forms()}
+        if len(actual_names)!=74 or set(actual_names)!=wanted:raise ValueError('negative diagnostics incomplete')
     spec=expected()
     if json.loads((target/'expected.json').read_text())!=spec:raise ValueError('golden fixtures changed')
     compiled=json.loads((target/'build.json').read_text());sim=json.loads((target/'run.json').read_text())
@@ -109,4 +117,4 @@ def audit(directory):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--evidence',type=Path,default=ROOT/'compiler_test/l2')
-    print(json.dumps(audit(p.parse_args().evidence.resolve()),indent=2))
+    print(json.dumps(summary(audit(p.parse_args().evidence.resolve())),indent=2))

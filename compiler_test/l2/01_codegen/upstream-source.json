@@ -1,0 +1,14 @@
+{
+  "commit": "2078da43e25a4623cab2d0d60decddf709aaea28",
+  "tag": "llvmorg-21.1.8",
+  "archive_sha256": "536a4d64ab21bc85bf95ae4dc412b36e8a9c72d487a476839f3c31c3ded69e96",
+  "extraction": "LLVM and Clang tools/libraries, CMake and third-party dependencies; RISC-V MC tests",
+  "upstream_files_sha256": {
+    "llvm/lib/Target/RISCV/RISCVFeatures.td": "dec03fdccdaa53314f0bd381d2c8ff2980f2dbf0a2065d8128ac909be11d9cdd",
+    "llvm/lib/Target/RISCV/RISCVInstrInfo.td": "0088b23039e47a82026e3550a1bb2502af61d47a8892e2d2dda46ede24423de9",
+    "llvm/lib/Target/RISCV/Disassembler/RISCVDisassembler.cpp": "9dab10d04e14ddd35e5486db2f72cc5514d7fdc98e4f466c1e48c4931368b617",
+    "llvm/include/llvm/IR/IntrinsicsRISCV.td": "16ffcf9b4a17da82736ed50eab4d8a0070fbecb987181f5bb76ebcb48bb41938",
+    "clang/include/clang/Basic/BuiltinsRISCV.td": "284b2074013717431153d798418f13220a2fc619c7b0030eb61bcf076bcb7f74",
+    "clang/lib/CodeGen/TargetBuiltins/RISCV.cpp": "349d003262925c17eab1986183e70b396d51982db7a1eed5d0f153131451a1a0"
+  }
+}

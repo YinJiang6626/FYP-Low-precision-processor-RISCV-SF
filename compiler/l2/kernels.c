@@ -7,14 +7,25 @@ int fyp_nn_pack(const int8_t *a,uint32_t n,unsigned w,uint32_t *p,uint32_t capac
   if (capacity<words || (n && (!a || !p))) return -1;
   int32_t bound=1<<(w-1);
   for (uint32_t i=0;i<n;++i) if(a[i]<-bound || a[i]>=bound) return -1;
-  for (uint32_t i=0;i<words;++i) p[i]=0;
-  for (uint32_t i=0;i<n;++i) p[i/lanes]|=((uint32_t)a[i]&((1u<<w)-1))<<((i%lanes)*w);
+  uint32_t at=0,mask=(1u<<w)-1;
+  for (uint32_t word=0;word<words;++word) {
+    uint32_t value=0;
+    for (unsigned lane=0;lane<lanes && at<n;++lane,++at)
+      value|=((uint32_t)a[at]&mask)<<(lane*w);
+    p[word]=value;
+  }
   return 0;
 }
 int fyp_nn_unpack(const uint32_t *p,uint32_t n,unsigned w,int8_t *a) {
   if (!valid(w) || (n && (!p || !a))) return -1;
   unsigned lanes=32/w;
-  for (uint32_t i=0;i<n;++i) a[i]=(int8_t)fyp_nn_signed(p[i/lanes]>>((i%lanes)*w),w);
+  uint32_t at=0,word=0;
+  while(at<n) {
+    uint32_t value=p[word++];
+    for(unsigned lane=0;lane<lanes && at<n;++lane,++at) {
+      a[at]=(int8_t)fyp_nn_signed(value,w);value>>=w;
+    }
+  }
   return 0;
 }
 static inline uint32_t sdot(unsigned w,uint32_t acc,uint32_t a,uint32_t b) {

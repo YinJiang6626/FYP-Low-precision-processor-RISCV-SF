@@ -1,5 +1,5 @@
-// RUN: clang --target=riscv32-unknown-elf -march=rv32imc_zicsr_xfypnn1p0 -mabi=ilp32 -O2 -S -emit-llvm %s -o - | FileCheck %s --check-prefix=IR
-// RUN: clang --target=riscv32-unknown-elf -march=rv32imc_zicsr_xfypnn1p0 -mabi=ilp32 -O2 -S %s -o - | FileCheck %s --check-prefix=ASM
+// RUN: clang --target=riscv32-unknown-elf -march=rv32imc_zicsr_xfypnn1p0 -mabi=ilp32 -O2 -S -emit-llvm "%s" -o - | FileCheck "%s" --check-prefix=IR
+// RUN: clang --target=riscv32-unknown-elf -march=rv32imc_zicsr_xfypnn1p0 -mabi=ilp32 -O2 -S "%s" -o - | FileCheck "%s" --check-prefix=ASM
 // IR-LABEL: @update(
 // IR: call i32 @llvm.riscv.xfypnn.sdotsp.n(i32 {{.*}}, i32 {{.*}}, i32 {{.*}})
 // ASM-LABEL: update:

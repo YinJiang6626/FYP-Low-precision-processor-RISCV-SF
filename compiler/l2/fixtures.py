@@ -100,9 +100,16 @@ def generate(out):
        'typedef struct {unsigned start,count,w,op;} l2_form;',
        'static const l2_form forms[] = {']
     h += [f'{{{f["start"]},{f["count"]},{f["width"]},{f["op_id"]}}},' for f in forms]
+    unique={};indices=[]
+    for v in vectors:
+        key=tuple(v[k] for k in ['a','b','acc','expected'])
+        if key not in unique:unique[key]=len(unique)
+        indices.append(unique[key])
+    if len(unique)>65535:raise ValueError('fixture index exceeds uint16')
     h += ['};','static const l2_vector vectors[] = {']
-    h += ['{'+','.join(str(v[k])+'u' for k in ['a','b','acc','expected'])+'},' for v in vectors]
-    h += ['};','static const uint32_t lengths[]={'+','.join(map(str,LENGTHS))+'};',
+    h += ['{'+','.join(str(x)+'u' for x in v)+'},' for v in unique]
+    h += ['};','static const uint16_t vector_ids[]={'+','.join(map(str,indices))+'};',
+          'static const uint32_t lengths[]={'+','.join(map(str,LENGTHS))+'};',
           'static const unsigned gemm_k[]={'+','.join(map(str,GEMM_K))+'};',
           'static const unsigned bench_lengths[]={'+','.join(map(str,BENCH_LENGTHS))+'};',
           'static const unsigned bench_gemm_k[]={'+','.join(map(str,BENCH_GEMM_K))+'};',
