@@ -1,0 +1,27 @@
+# Project workflow
+
+## Branch management
+
+The user authorizes autonomous branch management for the development work they request. Create the appropriate branch, commit completed milestones, and push them without requesting confirmation for each routine Git operation.
+
+- Push project work to `sf`: `https://github.com/YinJiang6626/FYP-Low-precision-processor-RISCV-SF.git`.
+- Preserve `origin` as the hardware author's upstream. Do not push student work there.
+- Use a separate `codex/<stage>-<purpose>` branch for each development stage. Start each stage from its accepted predecessor, not from an older `main`.
+- L0 baseline: `codex/l0-full-validation`, commit `1e091f049a839c4e560528f5f795863c0d6aba50`.
+- L1 branch: `codex/l1-assembler-support`, created directly from that L0 baseline.
+- Keep L0 history intact. Put L1 assembler/disassembler work and later L1 fixes on the L1 branch. Use a separate L0 fix branch if L0 itself needs a correction.
+- Merge into `main` when the user requests integration; do not treat a request to develop the next stage as an instruction to merge.
+- Inspect branch, status, staged diff and upstream before commits or pushes. Stage intended paths explicitly and leave unrelated existing changes alone.
+- Do not force-push or rewrite published history unless the user explicitly requests it.
+- Report the pushed branch and commit, and distinguish local validation from remote CI status.
+
+## Existing workspace changes
+
+At L1 initialization, the workspace already had deletions under `compiler/l0/01_test/` and an untracked `compiler_test/l0/01_test/` directory. This pending directory adjustment was excluded from the L0 commit. Preserve it and do not silently include it in L1 commits or restore it.
+
+## Validation and scope
+
+- Preserve byte-level identities in frozen sources and published L0 evidence. Do not normalize line endings in source-hashed files or generated reports.
+- Use `DATE2020-local-v1` and the actual encoding manifest, rather than the early illustrative `lp.dot8/lp.dot4` encodings, for compiler work.
+- The published L0 software, RTL simulation and 50 MHz implementation passed. Physical execution of the full L0 suite is still `NOT_RUN`; do not describe it as a completed board test.
+- Run checks relevant to changed code. Documentation-only changes do not require repeating Vivado or FPGA runs.
