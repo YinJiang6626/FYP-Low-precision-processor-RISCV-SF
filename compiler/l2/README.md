@@ -65,6 +65,17 @@ Requantization is a separate scalar operation: signed 64-bit product, nearest
 rounding with ties away from zero, then clamp. It is not the hardware `qnt`
 instruction. Benchmark preparation includes range checking and packing.
 
+The benchmark matrix uses dot lengths 3, 4, 5, 7, 8, 9, 15, 16, 17, 65, 257 and
+1027; GEMM is 3x4 with K=7, 8, 9, 17 and 63, at each of the three widths.
+Each variant runs three trials. The suite compares ordinary scalar C,
+software packed C, and builtin packed C; dot additionally compares runtime
+preparation. Separate `pack_once` measurements cover both operands. GEMM assumes
+B is already transposed; transpose cost is excluded and is not a measured claim.
+Packed B is reused across three output rows in each call. Reports retain case,
+variant, scope, trial, raw cycles and checksum, and calculate median/min/max.
+The first-call total includes measured packing plus the packed builtin call.
+The complete signature contains 1,903 words, including 828 timing records.
+
 ## Reproduction
 
 Python 3.12+, Git, CMake, Ninja and a C++17 host compiler are required. Source and
@@ -85,7 +96,7 @@ python -m unittest discover -s compiler/l2 -p test_l2.py -v
 python compiler/l2/build_target.py --work /path/to/llvm-l2 \
   --prefix riscv64-unknown-elf- --out artifacts/l2/target
 python l0/run_system_l0.py --image-dir artifacts/l2/target \
-  --out artifacts/l2/system-sim --vivado-bin /path/to/Vivado/bin --max-cycles 10000000
+  --out artifacts/l2/system-sim --vivado-bin /path/to/Vivado/bin --max-cycles 30000000
 ```
 
 Choose fresh output directories for compiler/target runs. The host suite executes
@@ -99,3 +110,9 @@ qnt memory ordering. `suite.c` exercises independent L0 Python golden vectors,
 packing, variable-length kernels, GEMM, requantization, input errors, live
 accumulators and threshold mutation. Benchmark signatures retain raw cycles and
 checksums for builtin/scalar and prepacked/runtime preparation separately.
+Instruction wrappers in the RTL image are compiled with five allocatable
+registers and the machine verifier to exercise accumulator copies and spills;
+the measured kernels use normal allocation. Offline `audit.py` recomputes the
+golden signature, ELF opcodes, ROM bytes and cycle report, and checks source and
+tool identities. Published simulation evidence is an execution record rather
+than a replacement for rerunning Vivado.

@@ -8,6 +8,8 @@ spec=importlib.util.spec_from_file_location('l0_fixture_oracle',ROOT/'l0/full/ge
 l0=importlib.util.module_from_spec(spec);spec.loader.exec_module(l0)
 LENGTHS=[0,1,3,4,5,7,8,9,15,16,17,63,65,257,1027]
 GEMM_K=[0,1,7,8,9,17,63]
+BENCH_LENGTHS=[3,4,5,7,8,9,15,16,17,65,257,1027]
+BENCH_GEMM_K=[7,8,9,17,63]
 MASK=0xffffffff
 def fold(h,x):return (((h<<5)|(h>>27))^x)&MASK
 def data(w,n):
@@ -20,6 +22,11 @@ def group(values):
     values=list(values);h=0
     for v in values:h=fold(h,v)
     return [len(values),0,h]
+def packed(values,w):
+    words=[0]*((len(values)+32//w-1)//(32//w))
+    for i,x in enumerate(values):words[i//(32//w)]|=(x&((1<<w)-1))<<((i%(32//w))*w)
+    return words
+def digest(values):return group(values)[2]
 def expected():
     forms,vectors=l0.fixtures();groups=[]
     for f in forms:groups.append(group(v['expected'] for v in vectors[f['start']:f['start']+f['count']]))
@@ -46,13 +53,34 @@ def expected():
     signature=[0x4c324e4e,74,len(vectors)]
     for g in groups:signature+=g
     signature+=[0x50415353]
-    # Benchmark slots: cycles, checksum for six modes per width.
+    # Every row retains case, variant, scope, trial, raw cycles and checksum.
     bench=[]
     for w in [8,4,2]:
-        a,b=data(w,256);checksum=sum(x*y for x,y in zip(a,b))&MASK
-        for mode in ['builtin_packed','scalar_packed','builtin_prepare','scalar_prepare']:
-            bench.append(dict(width=w,mode=mode,cycles_index=len(signature),checksum=checksum))
-            signature += [0,checksum]
+        for n in BENCH_LENGTHS:
+            a,b=data(w,n);checksum=sum(x*y for x,y in zip(a,b))&MASK
+            for trial in range(3):
+                for mode in ['builtin_packed','scalar_packed','builtin_prepare','scalar_prepare','scalar_c','pack_once']:
+                    check=digest(packed(a,w)+packed(b,w)) if mode=='pack_once' else checksum
+                    bench.append(dict(case=f'dot_w{w}_n{n}',width=w,n=n,variant=mode,
+                                      scope='preprocessing' if mode=='pack_once' else 'runtime_prepare' if 'prepare' in mode else 'prepacked' if 'packed' in mode else 'unpacked',
+                                      trial=trial,cycles_index=len(signature),checksum=check))
+                    signature += [0,check]
+        for k in BENCH_GEMM_K:
+            checksum=0
+            for i in range(3):
+                for j in range(4):
+                    a,_=data(w,k+11*i);_,b=data(w,k+13*j)
+                    checksum=fold(checksum,(sum(x*y for x,y in zip(a[:k],b[:k]))+0x7ffffff0+j)&MASK)
+            for trial in range(3):
+                for mode in ['builtin_packed','scalar_packed','scalar_c','pack_once']:
+                    words=[]
+                    for i in range(3):words+=packed(data(w,k+11*i)[0][:k],w)
+                    for j in range(4):words+=packed(data(w,k+13*j)[1][:k],w)
+                    check=digest(words) if mode=='pack_once' else checksum
+                    bench.append(dict(case=f'gemm_w{w}_m3_n4_k{k}',width=w,m=3,n=4,k=k,variant=mode,
+                                      scope='preprocessing' if mode=='pack_once' else 'prepacked' if 'packed' in mode else 'unpacked',trial=trial,
+                                      cycles_index=len(signature),checksum=check))
+                    signature += [0,check]
     mask=[MASK]*len(signature)
     for b in bench:mask[b['cycles_index']]=0
     return dict(test='l2_full',abi='DATE2020-local-v1',signature=signature,mask=mask,
@@ -67,7 +95,8 @@ REQUANT=[(5,1,1,-128,127),(-5,1,1,-128,127),(32767,17,4,-8,7),
 
 def generate(out):
     out.mkdir(parents=True,exist_ok=True);forms,vectors=l0.fixtures()
-    h=['#include <stdint.h>','typedef struct {uint32_t a,b,acc,expected;} l2_vector;',
+    h=['#include <stdint.h>',f'#define L2_SIGNATURE_WORDS {len(expected()["signature"])}',
+       'typedef struct {uint32_t a,b,acc,expected;} l2_vector;',
        'typedef struct {unsigned start,count,w,op;} l2_form;',
        'static const l2_form forms[] = {']
     h += [f'{{{f["start"]},{f["count"]},{f["width"]},{f["op_id"]}}},' for f in forms]
@@ -75,6 +104,8 @@ def generate(out):
     h += ['{'+','.join(str(v[k])+'u' for k in ['a','b','acc','expected'])+'},' for v in vectors]
     h += ['};','static const uint32_t lengths[]={'+','.join(map(str,LENGTHS))+'};',
           'static const unsigned gemm_k[]={'+','.join(map(str,GEMM_K))+'};',
+          'static const unsigned bench_lengths[]={'+','.join(map(str,BENCH_LENGTHS))+'};',
+          'static const unsigned bench_gemm_k[]={'+','.join(map(str,BENCH_GEMM_K))+'};',
           'static const int64_t requant[][5]={']
     h += ['{'+','.join(map(str,r))+'},' for r in REQUANT];h+=['};']
     write(out/'vectors.h','\n'.join(h)+'\n')

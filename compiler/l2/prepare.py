@@ -20,6 +20,10 @@ def prepare(work):
         subprocess.run(['git','-c','core.autocrlf=false','-c','core.eol=lf','apply',str(l1patch)],cwd=source,check=True)
         write(l1marker,json.dumps({'patch_sha256':sha(l1patch)})+'\n')
     if json.loads(l1marker.read_text())['patch_sha256']!=sha(l1patch):raise ValueError('L1 baseline changed')
+    l1record=json.loads((ROOT/'compiler_test/l1/01_mc/patched-source.json').read_text())
+    l1unchanged={n:h for n,h in l1record['files_sha256'].items() if not n.endswith('RISCVInstrInfoXfypnn.td')}
+    for n,h in l1unchanged.items():
+        if sha(source/n)!=h:raise ValueError('L1 source differs from accepted baseline: '+n)
     anchors={
         'llvm/include/llvm/IR/IntrinsicsRISCV.td':('include "llvm/IR/IntrinsicsRISCVXCV.td"','include "llvm/IR/IntrinsicsRISCVXCV.td"\ninclude "llvm/IR/IntrinsicsRISCVXfypnn.td"'),
         'clang/include/clang/Basic/BuiltinsRISCV.td':(None,'\ninclude "clang/Basic/BuiltinsRISCVXfypnn.td"\n'),
@@ -44,7 +48,7 @@ def prepare(work):
     patchfile=HERE/'patches/0002-riscv-xfypnn-l2.patch';write(patchfile,''.join(patch))
     lock=json.loads((HERE/'llvm.lock.json').read_text())
     result=dict(upstream_commit=lock['commit'],l1_patch_sha256=sha(l1patch),patch_sha256=sha(patchfile),
-                base_sha256={n:sha(base/n) for n in originals},files_sha256={n:sha(source/n) for n in files})
+                l1_unchanged_sha256=l1unchanged,base_sha256={n:sha(base/n) for n in originals},files_sha256={n:sha(source/n) for n in files})
     write(meta,json.dumps(result,indent=2)+'\n');return source,result
 
 if __name__=='__main__':

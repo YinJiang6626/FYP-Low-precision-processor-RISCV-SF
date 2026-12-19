@@ -6,11 +6,12 @@
 #else
 int scalar_dot_packed(const uint32_t *,const uint32_t *,uint32_t,unsigned,uint32_t,uint32_t *);
 int scalar_dot_prepare(const int8_t *,const int8_t *,uint32_t,unsigned,uint32_t,uint32_t *);
+int scalar_gemm_packed(const uint32_t *,const uint32_t *,const uint32_t *,uint32_t,uint32_t,uint32_t,unsigned,uint32_t *);
 #endif
 uint32_t l2_execute(unsigned,uint32_t,uint32_t,uint32_t,const int32_t *);
 uint32_t l2_qnt_mutation(uint32_t,int32_t *,int32_t);
 uint32_t l2_live_acc(uint32_t,uint32_t,uint32_t);
-volatile uint32_t signature[271] __attribute__((section(".signature"),aligned(4)));
+volatile uint32_t signature[L2_SIGNATURE_WORDS] __attribute__((section(".signature"),aligned(4)));
 static int8_t a[1100],b[1100],decoded[1100];
 static uint32_t pa[300],pb[300],ma[3*300],mb[4*300],c[12];
 static int32_t tables[32] __attribute__((aligned(64)));
@@ -30,7 +31,7 @@ static void data(unsigned w,uint32_t n) {
   uint32_t state=20261220u^(w<<16)^n;
   for(uint32_t i=0;i<n;++i) {a[i]=(int8_t)fyp_nn_signed(next(&state),w);b[i]=(int8_t)fyp_nn_signed(next(&state),w);}
 }
-static uint32_t refdot(const int8_t *x,const int8_t *y,uint32_t n,uint32_t acc) {
+__attribute__((noinline)) static uint32_t refdot(const int8_t *x,const int8_t *y,uint32_t n,uint32_t acc) {
   for(uint32_t i=0;i<n;++i) acc+=(uint32_t)((int32_t)x[i]*y[i]);
   return acc;
 }
@@ -131,28 +132,68 @@ static inline uint32_t cycle(void) {uint32_t value;__asm__ volatile("csrr %0, cy
 static void benchmark(void) {
   const unsigned widths[]={8,4,2};
   for(unsigned wi=0;wi<3;++wi) {
-    unsigned w=widths[wi];data(w,256);fyp_nn_pack(a,256,w,pa,300);fyp_nn_pack(b,256,w,pb,300);
-    for(unsigned mode=0;mode<4;++mode) {
+    unsigned w=widths[wi],lanes=32/w;
+    for(unsigned li=0;li<sizeof(bench_lengths)/sizeof(*bench_lengths);++li) {
+      uint32_t n=bench_lengths[li];data(w,n);fyp_nn_pack(a,n,w,pa,300);fyp_nn_pack(b,n,w,pb,300);
+      uint32_t expected=refdot(a,b,n,0);
+      for(unsigned trial=0;trial<3;++trial) for(unsigned mode=0;mode<6;++mode) {
       uint32_t out=0,elapsed=0;
 #ifndef L2_HOST
       uint32_t start=cycle();
-      if(mode==0) fyp_nn_dot_packed(pa,pb,256,w,0,&out);
-      if(mode==1) scalar_dot_packed(pa,pb,256,w,0,&out);
-      if(mode==2) fyp_nn_dot_prepare(a,b,256,w,0,&out);
-      if(mode==3) scalar_dot_prepare(a,b,256,w,0,&out);
+      if(mode==0) fyp_nn_dot_packed(pa,pb,n,w,0,&out);
+      if(mode==1) scalar_dot_packed(pa,pb,n,w,0,&out);
+      if(mode==2) fyp_nn_dot_prepare(a,b,n,w,0,&out);
+      if(mode==3) scalar_dot_prepare(a,b,n,w,0,&out);
+      if(mode==4) out=refdot(a,b,n,0);
+      if(mode==5) { fyp_nn_pack(a,n,w,pa,300);fyp_nn_pack(b,n,w,pb,300); }
       elapsed=cycle()-start;
 #else
-      if(mode<2) fyp_nn_dot_packed(pa,pb,256,w,0,&out);else fyp_nn_dot_prepare(a,b,256,w,0,&out);
+      if(mode<2) fyp_nn_dot_packed(pa,pb,n,w,0,&out);else if(mode<4) fyp_nn_dot_prepare(a,b,n,w,0,&out);else if(mode==4)out=refdot(a,b,n,0);else {fyp_nn_pack(a,n,w,pa,300);fyp_nn_pack(b,n,w,pb,300);}
 #endif
-      if(out!=refdot(a,b,256,0)) ++failures;
+      if(mode==5) {
+        uint32_t words=n/lanes+(n%lanes!=0);
+        for(unsigned i=0;i<words;++i)out=((out<<5)|(out>>27))^pa[i];
+        for(unsigned i=0;i<words;++i)out=((out<<5)|(out>>27))^pb[i];
+      } else if(out!=expected) ++failures;
       signature[cursor++]=elapsed;signature[cursor++]=out;
+      }
+    }
+    for(unsigned ki=0;ki<sizeof(bench_gemm_k)/sizeof(*bench_gemm_k);++ki) {
+      unsigned k=bench_gemm_k[ki],stride=k/lanes+(k%lanes!=0);uint32_t bias[4];
+      int8_t refa[3][63],refb[4][63];
+      for(unsigned i=0;i<3;++i) {data(w,k+11*i);for(unsigned z=0;z<k;++z)refa[i][z]=a[z];fyp_nn_pack(a,k,w,ma+i*stride,300);}
+      for(unsigned j=0;j<4;++j) {data(w,k+13*j);for(unsigned z=0;z<k;++z)refb[j][z]=b[z];fyp_nn_pack(b,k,w,mb+j*stride,300);bias[j]=0x7ffffff0u+j;}
+      for(unsigned trial=0;trial<3;++trial) for(unsigned mode=0;mode<4;++mode) {
+        uint32_t elapsed=0;
+#ifndef L2_HOST
+        uint32_t start=cycle();
+        if(mode==0) fyp_nn_gemm_packed(ma,mb,bias,3,4,k,w,c);
+        if(mode==1) scalar_gemm_packed(ma,mb,bias,3,4,k,w,c);
+        if(mode==2) for(unsigned i=0;i<3;++i)for(unsigned j=0;j<4;++j)c[4*i+j]=refdot(refa[i],refb[j],k,bias[j]);
+        if(mode==3) {for(unsigned i=0;i<3;++i)fyp_nn_pack(refa[i],k,w,ma+i*stride,300);for(unsigned j=0;j<4;++j)fyp_nn_pack(refb[j],k,w,mb+j*stride,300);}
+        elapsed=cycle()-start;
+#else
+        if(mode<2) fyp_nn_gemm_packed(ma,mb,bias,3,4,k,w,c);
+        else if(mode==2) for(unsigned i=0;i<3;++i)for(unsigned j=0;j<4;++j)c[4*i+j]=refdot(refa[i],refb[j],k,bias[j]);
+        else {for(unsigned i=0;i<3;++i)fyp_nn_pack(refa[i],k,w,ma+i*stride,300);for(unsigned j=0;j<4;++j)fyp_nn_pack(refb[j],k,w,mb+j*stride,300);}
+#endif
+        uint32_t checksum=0;
+        if(mode==3) {
+          for(unsigned i=0;i<3*stride;++i)checksum=((checksum<<5)|(checksum>>27))^ma[i];
+          for(unsigned i=0;i<4*stride;++i)checksum=((checksum<<5)|(checksum>>27))^mb[i];
+        } else for(unsigned i=0;i<3;++i)for(unsigned j=0;j<4;++j) {
+          if(c[4*i+j]!=refdot(refa[i],refb[j],k,bias[j])) ++failures;
+          checksum=((checksum<<5)|(checksum>>27))^c[4*i+j];
+        }
+        signature[cursor++]=elapsed;signature[cursor++]=checksum;
+      }
     }
   }
 }
 int main(void) {
   signature[0]=0x4c324e4e;signature[1]=74;signature[2]=3070;cursor=3;
   instructions();kernels();extra();signature[cursor++]=failures?0x4641494c:0x50415353;benchmark();
-  if(cursor!=271) ++failures;
+  if(cursor!=L2_SIGNATURE_WORDS) ++failures;
 #ifdef L2_HOST
   for(unsigned i=0;i<cursor;++i) printf("%08x\n",(unsigned)signature[i]);
   return failures?1:0;

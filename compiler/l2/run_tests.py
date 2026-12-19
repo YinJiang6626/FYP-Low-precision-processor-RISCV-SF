@@ -19,7 +19,7 @@ def tools(work):
     for n,p in result.items():
         if sha(p)!=record['tools'][n]['sha256']:raise ValueError('changed tool: '+n)
     patched=json.loads((work/'source/_fyp_l2.json').read_text())
-    for n,d in patched['files_sha256'].items():
+    for n,d in {**patched['files_sha256'],**patched['l1_unchanged_sha256']}.items():
         if sha(work/'source'/n)!=d:raise ValueError('changed source: '+n)
     return result,record
 
@@ -44,6 +44,9 @@ def run(work,out):
     meta=dict(status='RUNNING',scope='real Clang frontend and LLVM SelectionDAG, no inline assembly',
               build_sha256=sha(work/'build.json'),patch_sha256=built['patch_sha256'],checks=checks,commands=commands)
     try:
+        from check_patch import check
+        write(out/'patch-audit.json',json.dumps(check(work,out/'patchcheck'),indent=2)+'\n')
+        accept('pristine_archive_patch_application')
         macro=invoke([ts['clang'],*flags(),'-dM','-E','-x','c','-'],'macros',input='').stdout
         if not re.search(r'#define __riscv_xfypnn\b',macro):raise ValueError('extension macro missing')
         accept('target_macro')
@@ -96,6 +99,10 @@ def run(work,out):
         check_wrappers(out/'llc.o',forms());accept('opt_verify_and_llc_74_forms')
         invoke([ts['llc'],'-verify-machineinstrs','-stress-regalloc=5','-filetype=obj',out/'verified.bc','-o',out/'pressure.o'],'pressure')
         check_wrappers(out/'pressure.o',forms());accept('register_pressure_machine_verifier')
+        import sys
+        env['FYP_L2_TOOLS']=str(ts['clang'].parent);env['FYP_L2_LIT_OUT']=str(out/'lit')
+        invoke([sys.executable,work/'source/llvm/utils/lit/lit.py','-v',HERE/'tests'],'lit')
+        accept('lit_frontend_and_memory_tests',tests=2)
         meta['status']='PASS'
     finally:
         meta['tools_sha256']={n:sha(p) for n,p in ts.items()};write(out/'result.json',json.dumps(meta,indent=2)+'\n')

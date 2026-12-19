@@ -3,22 +3,36 @@ import argparse
 import json
 from pathlib import Path
 import re
+import statistics
 from fetch_source import sha
 from generate import HERE,ROOT,forms
 from fixtures import expected,fold
 from elf import ELF,check_wrappers,instructions
 
 def benchmark_report(spec,actual):
+    records=[];cases={}
+    for b in spec['benchmarks']:
+        cycles=actual[b['cycles_index']];checksum=actual[b['cycles_index']+1]
+        if cycles<=0 or checksum!=b['checksum']:raise ValueError('invalid cycle or checksum measurement')
+        record={k:v for k,v in b.items() if k not in ['cycles_index','checksum']}
+        record.update(cycles=cycles,checksum=checksum);records.append(record)
+        cases.setdefault(b['case'],{}).setdefault(b['variant'],[]).append(cycles)
     rows=[]
-    for w in [8,4,2]:
-        entries=[b for b in spec['benchmarks'] if b['width']==w]
-        values={b['mode']:actual[b['cycles_index']] for b in entries}
-        if any(x<=0 for x in values.values()):raise ValueError('missing cycle measurement')
-        rows.append(dict(width=w,n=256,cycles=values,
-                         packed_speedup=values['scalar_packed']/values['builtin_packed'],
-                         prepare_speedup=values['scalar_prepare']/values['builtin_prepare']))
-    return dict(scope='complete-wrapper RTL cycle measurements, one call per mode, not physical FPGA or statistical timing',
-                includes='API validation and call overhead; prepare additionally validates and packs input',rows=rows)
+    for case,variants in cases.items():
+        stats={v:dict(raw_cycles=xs,median=statistics.median(xs),minimum=min(xs),maximum=max(xs)) for v,xs in variants.items()}
+        row=dict(case=case,variants=stats,packed_speedup=stats['scalar_packed']['median']/stats['builtin_packed']['median'])
+        if 'builtin_prepare' in stats:
+            row['prepare_speedup']=stats['scalar_prepare']['median']/stats['builtin_prepare']['median']
+            row['prepare_vs_scalar_c']=stats['scalar_c']['median']/stats['builtin_prepare']['median']
+        row['pack_once_cycles']=stats['pack_once']['median']
+        row['prepack_plus_first_call']=stats['pack_once']['median']+stats['builtin_packed']['median']
+        row['prepack_plus_first_vs_scalar_c']=stats['scalar_c']['median']/row['prepack_plus_first_call']
+        rows.append(row)
+    return dict(scope='complete-wrapper RTL cycles; three trials per variant; physical board NOT_RUN',
+                clock='10 ns testbench clock; cycle counts do not establish FPGA operating frequency',
+                includes='API validation, dispatch and call overhead; prepare includes range checks and packing; prepacked excludes preparation',
+                weight_reuse='packed B reused by three output rows per GEMM call; pack_once measures packing both A and BT, excludes transpose',
+                records=records,rows=rows)
 
 def audit(directory):
     release=json.loads((directory/'release.json').read_text())
@@ -37,7 +51,13 @@ def audit(directory):
         if b['patch_sha256']!=sha(HERE/'patches/0002-riscv-xfypnn-l2.patch'):raise ValueError('patch identity changed')
         if b['upstream_commit']!=lock['commit']:raise ValueError('upstream identity changed')
     if upstream['commit']!=lock['commit'] or upstream['archive_sha256']!=lock['archive_sha256']:raise ValueError('archive mismatch')
+    patchaudit=json.loads((cg/'patch-audit.json').read_text())
+    if patchaudit['status']!='PASS' or patchaudit['archive_sha256']!=lock['archive_sha256'] or patchaudit['files_sha256']!={**patch['files_sha256'],**patch['l1_unchanged_sha256']}:
+        raise ValueError('pristine patch application mismatch')
     if patch['l1_patch_sha256']!=sha(ROOT/'compiler/l1/patches/0001-riscv-xfypnn-l1.patch'):raise ValueError('L1 baseline changed')
+    l1=json.loads((ROOT/'compiler_test/l1/01_mc/patched-source.json').read_text())
+    if patch['l1_unchanged_sha256']!={n:h for n,h in l1['files_sha256'].items() if not n.endswith('RISCVInstrInfoXfypnn.td')}:
+        raise ValueError('L1 source identities differ from baseline')
     for n,record in build['tools'].items():
         if record['sha256']!=result['tools_sha256'][n]:raise ValueError('tool identity changed')
     for name in ['O0','O2','O3']:
@@ -84,7 +104,7 @@ def audit(directory):
     bench=benchmark_report(spec,actual)
     if bench!=json.loads((directory/'benchmark.json').read_text()):raise ValueError('cycle report mismatch')
     return dict(status='PASS',scope='offline recomputation of actual L2 tool and RTL evidence',forms=74,
-                instruction_vectors=3070,groups=81,signature_words=271,codegen_checks=len(result['checks']),
+                instruction_vectors=3070,groups=81,signature_words=len(spec['signature']),codegen_checks=len(result['checks']),
                 rtl_cycles=sim['cycles'],benchmarks=bench,physical_board='NOT_RUN')
 
 if __name__=='__main__':

@@ -38,5 +38,5 @@ def publish(work,codegen,target,simulation,host,out):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--work',type=Path,default=DEFAULT_WORK)
     for name,default in [('codegen','artifacts/l2/codegen'),('target','artifacts/l2/target'),('simulation','artifacts/l2/system-sim'),
-                         ('host','artifacts/l2/host-final'),('out','compiler_test/l2')]:p.add_argument('--'+name,type=Path,default=ROOT/default)
+                         ('host','artifacts/l2/host-complete'),('out','compiler_test/l2')]:p.add_argument('--'+name,type=Path,default=ROOT/default)
     a=p.parse_args();publish(a.work.resolve(),a.codegen.resolve(),a.target.resolve(),a.simulation.resolve(),a.host.resolve(),a.out.resolve())

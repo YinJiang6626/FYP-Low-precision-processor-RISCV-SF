@@ -17,8 +17,8 @@ class L2Tests(unittest.TestCase):
         self.assertEqual(sum(nargs(f)==3 for f in fs),13)
     def test_expected_layout(self):
         e=expected();self.assertEqual(e['instruction_vectors'],3070);self.assertEqual(e['groups'],81)
-        self.assertEqual(len(e['signature']),271);self.assertEqual(e['digest_words'],247)
-        self.assertEqual(sum(m==0 for m in e['mask']),12)
+        self.assertEqual(len(e['signature']),1903);self.assertEqual(e['digest_words'],247)
+        self.assertEqual(sum(m==0 for m in e['mask']),828)
         self.assertEqual(e['signature'][246],0x50415353)
     def test_signed_inputs(self):
         for w in [2,4,8]:
