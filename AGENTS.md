@@ -9,6 +9,8 @@ The user authorizes autonomous branch management for the development work they r
 - Use a separate `codex/<stage>-<purpose>` branch for each development stage. Start each stage from its accepted predecessor, not from an older `main`.
 - L0 baseline: `codex/l0-full-validation`, commit `1e091f049a839c4e560528f5f795863c0d6aba50`.
 - L1 branch: `codex/l1-assembler-support`, created directly from that L0 baseline.
+- L1 accepted baseline: `5d9cbeda781de0aa5572fb1cff6665612b5fd5b4`.
+- L2 branch: `codex/l2-clang-intrinsics`, created directly from that L1 baseline. Preserve published L1 sources and evidence; implement L2 under `compiler/l2` and `compiler_test/l2`.
 - Keep L0 history intact. Put L1 assembler/disassembler work and later L1 fixes on the L1 branch. Use a separate L0 fix branch if L0 itself needs a correction.
 - Merge into `main` when the user requests integration; do not treat a request to develop the next stage as an instruction to merge.
 - Inspect branch, status, staged diff and upstream before commits or pushes. Stage intended paths explicitly and leave unrelated existing changes alone.
