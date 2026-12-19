@@ -1,0 +1,81 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
+| Date         : Sun Dec 20 03:18:43 2026
+| Host         : DESKTOP-NI3OVOT running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -file D:/feval/b50/utilization_hierarchical.rpt
+| Design       : eval_board_top
+| Device       : xck26-sfvc784-2LV-c
+| Speed File   : -2LV
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+|                        Instance                       |                        Module                        | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+| eval_board_top                                        |                                                (top) |       9471 |       9451 |      20 |    0 | 5892 |     36 |      0 |    0 |          7 |
+|   (eval_board_top)                                    |                                                (top) |         32 |         32 |       0 |    0 |   99 |      0 |      0 |    0 |          0 |
+|   dbg_hub                                             |                                              dbg_hub |        428 |        408 |      20 |    0 |  741 |      0 |      0 |    0 |          0 |
+|     inst                                              |                           dbg_hub_xsdbm_v3_0_7_xsdbm |        428 |        408 |      20 |    0 |  741 |      0 |      0 |    0 |          0 |
+|       BSCANID.u_xsdbm_id                              |                        dbg_hub_xsdbm_v3_0_7_xsdbm_id |        428 |        408 |      20 |    0 |  741 |      0 |      0 |    0 |          0 |
+|         SWITCH_N_EXT_BSCAN.bscan_switch               |                    dbg_hub_xsdbm_v3_0_7_bscan_switch |        120 |        120 |       0 |    0 |  125 |      0 |      0 |    0 |          0 |
+|         CORE_XSDB.UUT_MASTER                          |                       dbg_hub_xsdbm_v3_0_7_icon2xsdb |        259 |        239 |      20 |    0 |  554 |      0 |      0 |    0 |          0 |
+|           U_ICON_INTERFACE                            |                              dbg_hub_xsdbm_v3_0_7_if |        155 |        135 |      20 |    0 |  450 |      0 |      0 |    0 |          0 |
+|             U_CMD6_WR                                 |                           dbg_hub_xsdbm_v3_0_7_wrreg |         40 |         30 |      10 |    0 |  110 |      0 |      0 |    0 |          0 |
+|               U_WR_FIFO                               |                          dbg_hub_xsdbm_v3_0_7_wrfifo |         38 |         28 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_7_wrfifo_inst |                       dbg_hub_fifo_generator_v13_1_7 |         37 |         27 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                   inst_fifo_gen                       |                 dbg_hub_fifo_generator_v13_1_7_synth |         37 |         27 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                     gconvfifo.rf                      |                           dbg_hub_fifo_generator_top |         37 |         27 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|                       grf.rf                          |                       dbg_hub_fifo_generator_ramfifo |         37 |         27 |      10 |    0 |   90 |      0 |      0 |    0 |          0 |
+|             U_CMD4                                    |         dbg_hub_xsdbm_v3_0_7_ctl_reg__parameterized0 |         11 |         11 |       0 |    0 |   62 |      0 |      0 |    0 |          0 |
+|             U_CMD6_RD                                 |                           dbg_hub_xsdbm_v3_0_7_rdreg |         62 |         52 |      10 |    0 |  134 |      0 |      0 |    0 |          0 |
+|               U_RD_FIFO                               |                          dbg_hub_xsdbm_v3_0_7_rdfifo |         60 |         50 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                 SUBCORE_FIFO.xsdbm_v3_0_7_rdfifo_inst |       dbg_hub_fifo_generator_v13_1_7__parameterized0 |         42 |         32 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                   inst_fifo_gen                       | dbg_hub_fifo_generator_v13_1_7_synth__parameterized0 |         42 |         32 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                     gconvfifo.rf                      |           dbg_hub_fifo_generator_top__parameterized0 |         42 |         32 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|                       grf.rf                          |       dbg_hub_fifo_generator_ramfifo__parameterized0 |         42 |         32 |      10 |    0 |  114 |      0 |      0 |    0 |          0 |
+|           U_XSDB_BUS_CONTROLLER                       |                         dbg_hub_xsdbm_v3_0_7_bus_ctl |         66 |         66 |       0 |    0 |   48 |      0 |      0 |    0 |          0 |
+|   system_i                                            |                                          eval_system |       8033 |       8033 |       0 |    0 | 3013 |     32 |      0 |    0 |          7 |
+|     (system_i)                                        |                                          eval_system |         67 |         67 |       0 |    0 |  539 |     32 |      0 |    0 |          0 |
+|     core_i                                            |                                         cv32e40p_top |       7966 |       7966 |       0 |    0 | 2474 |      0 |      0 |    0 |          7 |
+|       core_i                                          |                                        cv32e40p_core |       7966 |       7966 |       0 |    0 | 2474 |      0 |      0 |    0 |          7 |
+|         cs_registers_i                                |                                cv32e40p_cs_registers |         98 |         98 |       0 |    0 |  464 |      0 |      0 |    0 |          0 |
+|         ex_stage_i                                    |                                    cv32e40p_ex_stage |        706 |        706 |       0 |    0 |  118 |      0 |      0 |    0 |          7 |
+|           mult_i                                      |                                        cv32e40p_mult |        437 |        437 |       0 |    0 |    4 |      0 |      0 |    0 |          7 |
+|           alu_i                                       |                                         cv32e40p_alu |        232 |        232 |       0 |    0 |  108 |      0 |      0 |    0 |          0 |
+|             alu_div_i                                 |                                     cv32e40p_alu_div |        191 |        191 |       0 |    0 |  108 |      0 |      0 |    0 |          0 |
+|         id_stage_i                                    |                                    cv32e40p_id_stage |       5547 |       5547 |       0 |    0 | 1554 |      0 |      0 |    0 |          0 |
+|           (id_stage_i)                                |                                    cv32e40p_id_stage |       1434 |       1434 |       0 |    0 |  369 |      0 |      0 |    0 |          0 |
+|           controller_i                                |                                  cv32e40p_controller |        292 |        292 |       0 |    0 |    9 |      0 |      0 |    0 |          0 |
+|           gen_hwloop_regs.hwloop_regs_i               |                                 cv32e40p_hwloop_regs |       1088 |       1088 |       0 |    0 |  184 |      0 |      0 |    0 |          0 |
+|           register_file_i                             |                               cv32e40p_register_file |       2738 |       2738 |       0 |    0 |  992 |      0 |      0 |    0 |          0 |
+|         if_stage_i                                    |                                    cv32e40p_if_stage |       1535 |       1535 |       0 |    0 |  296 |      0 |      0 |    0 |          0 |
+|           (if_stage_i)                                |                                    cv32e40p_if_stage |       1021 |       1021 |       0 |    0 |   76 |      0 |      0 |    0 |          0 |
+|           aligner_i                                   |                                     cv32e40p_aligner |        215 |        215 |       0 |    0 |   83 |      0 |      0 |    0 |          0 |
+|           prefetch_buffer_i                           |                             cv32e40p_prefetch_buffer |        308 |        308 |       0 |    0 |  137 |      0 |      0 |    0 |          0 |
+|             fifo_i                                    |                                        cv32e40p_fifo |        160 |        160 |       0 |    0 |   68 |      0 |      0 |    0 |          0 |
+|             instruction_obi_i                         |                               cv32e40p_obi_interface |        103 |        103 |       0 |    0 |   31 |      0 |      0 |    0 |          0 |
+|         load_store_unit_i                             |                             cv32e40p_load_store_unit |        147 |        147 |       0 |    0 |   40 |      0 |      0 |    0 |          0 |
+|   vio_i                                               |                                             eval_vio |        960 |        960 |       0 |    0 | 2006 |      0 |      0 |    0 |          0 |
+|     inst                                              |                             eval_vio_vio_v3_0_29_vio |        960 |        960 |       0 |    0 | 2006 |      0 |      0 |    0 |          0 |
+|       U_XSDB_SLAVE                                    |                          eval_vio_xsdbs_v1_0_7_xsdbs |         77 |         77 |       0 |    0 |  161 |      0 |      0 |    0 |          0 |
+|       PROBE_IN_INST                                   |                    eval_vio_vio_v3_0_29_probe_in_one |        727 |        727 |       0 |    0 | 1311 |      0 |      0 |    0 |          0 |
+|       PROBE_OUT_ALL_INST                              |                   eval_vio_vio_v3_0_29_probe_out_all |        116 |        116 |       0 |    0 |  467 |      0 |      0 |    0 |          0 |
+|         G_PROBE_OUT[7].PROBE_OUT0_INST                | eval_vio_vio_v3_0_29_probe_out_one__parameterized2_3 |         12 |         12 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
+|         G_PROBE_OUT[3].PROBE_OUT0_INST                |   eval_vio_vio_v3_0_29_probe_out_one__parameterized2 |         13 |         13 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
+|         G_PROBE_OUT[4].PROBE_OUT0_INST                | eval_vio_vio_v3_0_29_probe_out_one__parameterized2_0 |         20 |         20 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
+|         G_PROBE_OUT[5].PROBE_OUT0_INST                | eval_vio_vio_v3_0_29_probe_out_one__parameterized2_1 |         12 |         12 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
+|         G_PROBE_OUT[6].PROBE_OUT0_INST                | eval_vio_vio_v3_0_29_probe_out_one__parameterized2_2 |         14 |         14 |       0 |    0 |   82 |      0 |      0 |    0 |          0 |
++-------------------------------------------------------+------------------------------------------------------+------------+------------+---------+------+------+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

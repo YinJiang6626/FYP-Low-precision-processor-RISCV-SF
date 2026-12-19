@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "scope": "RTL unit test",
+  "capacity_words": 4096,
+  "checks": [
+    "all words",
+    "overflow",
+    "reset",
+    "nonsequential stream"
+  ],
+  "sources_sha256": {
+    "fpga_eval/rtl/eval_capture.sv": "65d2d306321e2d023afeb9c4def076d7ab53dd434589ee8fa08de7a94bb8db53",
+    "fpga_eval/rtl/tb_capture.sv": "b1dc6dc6315e2ae0a10e293d1970be6bdf4187290476333e6f024d0eb58e6ab8"
+  }
+}

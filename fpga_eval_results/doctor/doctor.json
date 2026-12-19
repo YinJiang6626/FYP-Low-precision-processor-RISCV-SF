@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "tools": {
+    "vivado": {
+      "path": "D:\\AMD\\AMDDesignTools\\2026.2\\Vivado\\bin\\vivado.bat",
+      "available": true
+    },
+    "xsdb": {
+      "path": "D:\\AMD\\AMDDesignTools\\2026.2\\Vivado\\bin\\xsdb.bat",
+      "available": true
+    },
+    "clang": {
+      "path": "D:\\project_in_process\\llvm-l2\\build\\bin\\clang.exe",
+      "available": true
+    },
+    "gcc": {
+      "path": "C:\\Users\\CEG\\AppData\\Local\\xPacks\\riscv-none-elf-gcc\\xpack-riscv-none-elf-gcc-15.2.0-1\\bin\\riscv-none-elf-gcc.exe",
+      "available": true
+    }
+  },
+  "physical_board": "NOT_RUN",
+  "power_instrument": "NOT_CONFIGURED",
+  "board_availability": "UNAVAILABLE",
+  "jtag_error": "jtag-probe failed; inspect D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\doctor\\jtag-probe.txt"
+}

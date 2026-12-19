@@ -22,7 +22,7 @@ def run(firmware,out):
     result=dict(status='PASS',scope='HOST_FUNCTIONAL, no performance claims',suite_id=m['suite_id'],
                 executable_sha256=sha(exe),cases=len(m['cases']),page_runs=len(reports),rows=sum(r['rows'] for r in reports),coverage=reports,
                 files_sha256={p.name:sha(p) for p in out.glob('*.hex')})
-    save(out/'result.json',result);print({k:v for k,v in result.items() if k!='coverage'});return result
+    save(out/'result.json',result);print({k:v for k,v in result.items() if k not in ('coverage','files_sha256')});return result
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--firmware',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     a=p.parse_args();run(a.firmware.resolve(),a.out)

@@ -1,0 +1,712 @@
+{
+  "status": "PASS",
+  "scope": "RTL",
+  "suite_id": "d68b67ae",
+  "planned": 88,
+  "runs": [
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-0",
+      "config": "nn",
+      "page": 32,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-1",
+      "config": "nn",
+      "page": 33,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-2",
+      "config": "nn",
+      "page": 34,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-3",
+      "config": "nn",
+      "page": 35,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-4",
+      "config": "nn",
+      "page": 36,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-5",
+      "config": "nn",
+      "page": 37,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-6",
+      "config": "nn",
+      "page": 38,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-7",
+      "config": "nn",
+      "page": 39,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-8",
+      "config": "nn",
+      "page": 40,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-9",
+      "config": "nn",
+      "page": 41,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-10",
+      "config": "nn",
+      "page": 42,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-11",
+      "config": "nn",
+      "page": 43,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-12",
+      "config": "nn",
+      "page": 44,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-13",
+      "config": "nn",
+      "page": 45,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-14",
+      "config": "nn",
+      "page": 46,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-15",
+      "config": "nn",
+      "page": 47,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-16",
+      "config": "nn",
+      "page": 48,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-17",
+      "config": "nn",
+      "page": 49,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-18",
+      "config": "nn",
+      "page": 50,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-19",
+      "config": "nn",
+      "page": 51,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-20",
+      "config": "nn",
+      "page": 52,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-21",
+      "config": "nn",
+      "page": 53,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-22",
+      "config": "nn",
+      "page": 54,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-23",
+      "config": "nn",
+      "page": 55,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-24",
+      "config": "nn",
+      "page": 56,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-25",
+      "config": "nn",
+      "page": 57,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-26",
+      "config": "nn",
+      "page": 58,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-27",
+      "config": "nn",
+      "page": 59,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-28",
+      "config": "nn",
+      "page": 60,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-29",
+      "config": "nn",
+      "page": 61,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-30",
+      "config": "nn",
+      "page": 62,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-31",
+      "config": "nn",
+      "page": 63,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-32",
+      "config": "nn",
+      "page": 64,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-33",
+      "config": "nn",
+      "page": 65,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-34",
+      "config": "nn",
+      "page": 66,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-35",
+      "config": "nn",
+      "page": 67,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-36",
+      "config": "nn",
+      "page": 68,
+      "event": 0,
+      "memory": 0,
+      "rows": 8
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-37",
+      "config": "nn",
+      "page": 69,
+      "event": 0,
+      "memory": 0,
+      "rows": 2
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-38",
+      "config": "baseline",
+      "page": 0,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-39",
+      "config": "control",
+      "page": 0,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-40",
+      "config": "nn",
+      "page": 0,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-41",
+      "config": "baseline",
+      "page": 12,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-42",
+      "config": "control",
+      "page": 12,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-43",
+      "config": "nn",
+      "page": 12,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-44",
+      "config": "baseline",
+      "page": 20,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-45",
+      "config": "control",
+      "page": 20,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-46",
+      "config": "nn",
+      "page": 20,
+      "event": 0,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-47",
+      "config": "baseline",
+      "page": 26,
+      "event": 0,
+      "memory": 0,
+      "rows": 14
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-48",
+      "config": "control",
+      "page": 26,
+      "event": 0,
+      "memory": 0,
+      "rows": 14
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-49",
+      "config": "nn",
+      "page": 26,
+      "event": 0,
+      "memory": 0,
+      "rows": 14
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-50",
+      "config": "baseline",
+      "page": 69,
+      "event": 0,
+      "memory": 0,
+      "rows": 2
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-51",
+      "config": "control",
+      "page": 69,
+      "event": 0,
+      "memory": 0,
+      "rows": 2
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-52",
+      "config": "baseline",
+      "page": 0,
+      "event": 2,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-53",
+      "config": "baseline",
+      "page": 0,
+      "event": 3,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-54",
+      "config": "baseline",
+      "page": 0,
+      "event": 4,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-55",
+      "config": "baseline",
+      "page": 0,
+      "event": 5,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-56",
+      "config": "baseline",
+      "page": 0,
+      "event": 6,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-57",
+      "config": "baseline",
+      "page": 0,
+      "event": 7,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-58",
+      "config": "baseline",
+      "page": 0,
+      "event": 8,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-59",
+      "config": "baseline",
+      "page": 0,
+      "event": 9,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-60",
+      "config": "baseline",
+      "page": 0,
+      "event": 10,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-61",
+      "config": "baseline",
+      "page": 0,
+      "event": 0,
+      "memory": 1,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-62",
+      "config": "baseline",
+      "page": 0,
+      "event": 0,
+      "memory": 768,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-63",
+      "config": "baseline",
+      "page": 0,
+      "event": 0,
+      "memory": 771,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-64",
+      "config": "control",
+      "page": 0,
+      "event": 2,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-65",
+      "config": "control",
+      "page": 0,
+      "event": 3,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-66",
+      "config": "control",
+      "page": 0,
+      "event": 4,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-67",
+      "config": "control",
+      "page": 0,
+      "event": 5,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-68",
+      "config": "control",
+      "page": 0,
+      "event": 6,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-69",
+      "config": "control",
+      "page": 0,
+      "event": 7,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-70",
+      "config": "control",
+      "page": 0,
+      "event": 8,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-71",
+      "config": "control",
+      "page": 0,
+      "event": 9,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-72",
+      "config": "control",
+      "page": 0,
+      "event": 10,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-73",
+      "config": "control",
+      "page": 0,
+      "event": 0,
+      "memory": 1,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-74",
+      "config": "control",
+      "page": 0,
+      "event": 0,
+      "memory": 768,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-75",
+      "config": "control",
+      "page": 0,
+      "event": 0,
+      "memory": 771,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-76",
+      "config": "nn",
+      "page": 0,
+      "event": 2,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-77",
+      "config": "nn",
+      "page": 0,
+      "event": 3,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-78",
+      "config": "nn",
+      "page": 0,
+      "event": 4,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-79",
+      "config": "nn",
+      "page": 0,
+      "event": 5,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-80",
+      "config": "nn",
+      "page": 0,
+      "event": 6,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-81",
+      "config": "nn",
+      "page": 0,
+      "event": 7,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-82",
+      "config": "nn",
+      "page": 0,
+      "event": 8,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-83",
+      "config": "nn",
+      "page": 0,
+      "event": 9,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-84",
+      "config": "nn",
+      "page": 0,
+      "event": 10,
+      "memory": 0,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-85",
+      "config": "nn",
+      "page": 0,
+      "event": 0,
+      "memory": 1,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-86",
+      "config": "nn",
+      "page": 0,
+      "event": 0,
+      "memory": 768,
+      "rows": 32
+    },
+    {
+      "path": "D:\\project_in_process\\final year project\\FYP-Low-precision-processor-RISCV\\artifacts\\fpga_eval\\regression\\job-87",
+      "config": "nn",
+      "page": 0,
+      "event": 0,
+      "memory": 771,
+      "rows": 32
+    }
+  ]
+}

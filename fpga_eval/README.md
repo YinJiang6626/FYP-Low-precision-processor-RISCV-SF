@@ -16,6 +16,9 @@ matched representative workloads on three core configurations, all nine supporte
 HPM selectors, memory grant-gap profiles, capture RAM and soft-reset replay.
 The published results directory records the actual completed coverage, including
 missing cells; it is not an exhaustive claim over all 277 cases on hardware.
+See the [published acceptance packet](../fpga_eval_results/README.md) for actual
+coverage, raw records and the paired 50 MHz routed reports. Recompute it with
+`python fpga_eval/audit.py`; no Vivado installation is required for this audit.
 
 ## Comparison design
 
@@ -31,7 +34,11 @@ ELF and identical ROM images run on all three cores**. Software reads the NN
 capability register and never executes unsupported native paths. Legacy signed
 INT8 dot is available on the frozen baseline. Its low-precision compatibility
 path expands packed lanes; it is this repository's baseline implementation,
-not the paper authors' optimized compiler.
+not the paper authors' optimized compiler. The generic legacy path also converts
+and repacks INT8 lanes; it is not an optimized INT8 reference. INT8 dot hardware
+already exists in the baseline, so INT8 kernel ratios cannot isolate a new
+hardware benefit. Scalar, software-packed, legacy and end-to-end comparisons
+are retained separately.
 
 ```mermaid
 flowchart LR
@@ -274,4 +281,8 @@ can be collected when an identified sensor is available.
 
 Large Vivado products and simulator binaries stay outside Git. Compact source,
 ELF/ROM, raw captures, routed reports and reproducible summaries are published
-separately. No existing L0/L1/L2 packet is rewritten.
+under `fpga_eval_results`. Its `release.json` records original paths and omitted
+binary hashes; `files.json` seals every included file. `publish.py` creates a new
+packet and refuses an existing output directory. `audit.py` revalidates raw
+signatures and reconstructs coverage, comparisons and implementation summaries.
+No existing L0/L1/L2 packet is rewritten.

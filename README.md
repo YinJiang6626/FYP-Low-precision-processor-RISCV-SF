@@ -87,6 +87,14 @@ Adjust the local tool paths in the scripts for another machine. The shared FPGA-
 
 ## Results
 
+**L2-based FPGA comparison platform:** the new [evaluation workflow](fpga_eval/README.md)
+uses one common ELF across frozen baseline, disabled-overlay control and NN cores.
+The [acceptance packet](fpga_eval_results/README.md) contains complete 277-case host
+functional checks, a bounded RTL performance regression covering all 74 native
+forms, and matched baseline/NN 50 MHz routed reports. This new platform's physical
+execution and measured power remain `NOT_RUN`; the hardware results below are
+the earlier fixed-benchmark release. See the [power equipment and wiring guide](fpga_eval/POWER_GUIDE_zh.md).
+
 **KV260 hardware validation, 2026-10-29: PASS.** Both frozen baseline and XPulpNN images passed two fresh JTAG programming trials at register-derived nominal 50 MHz. Each trial captured 472 words, including 356 matching deterministic outputs. Native kernels took 9.025–23.718× fewer cycles than this project's scalar kernels; for the main MatMul/Conv workloads, preparation plus kernel speedup was 2.039–2.282×. The full NN board design meets 20 ns with WNS +0.338 ns and WHS +0.012 ns. See the [physical board report and reproduction steps](docs/results/kv260-board-validation.md) and [raw evidence](docs/results/board-2026-10-29).
 
 The following OOC and functional figures are the historical 2026-10-21 release snapshot:
