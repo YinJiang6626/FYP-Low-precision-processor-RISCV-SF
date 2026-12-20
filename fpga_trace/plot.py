@@ -78,7 +78,15 @@ def figure_overview(case,out,plt):
         for p in b['phases']:
             left,right=p['start_cycle']/100,p['end_cycle']/100
             if left:ax.plot([left,left],[y-.035,y+.38],color='#222222',lw=2.7,zorder=4)
-            ax.text((left+right)/2,y+.41,f'{p["phase"]}\n{p["cycles"]:,} cyc · {p["time_us"]:.2f} μs',ha='center',va='bottom',fontsize=10)
+            text=f'{p["phase"]}\n{p["cycles"]:,} cyc · {p["time_us"]:.2f} μs'
+            if right-left < maximum*.06:
+                # Tiny stages (e.g. 98-cycle check after a long dot) retain
+                # their true width; lift the annotation instead of widening
+                # the quantitative mark or letting neighboring labels overlap.
+                ax.annotate(text,xy=((left+right)/2,y+.34),xytext=((left+right)/2,y+.67),
+                    ha='center',va='bottom',fontsize=10,
+                    arrowprops=dict(arrowstyle='-',color='#555555',lw=.8))
+            else:ax.text((left+right)/2,y+.41,text,ha='center',va='bottom',fontsize=10)
         ax.text(b['cycles']/100+.01*maximum,y+.17,f'{b["cycles"]:,}\n{b["cycles"]/100:.2f} μs',va='center',fontsize=10)
     ax.set_xlim(0,maximum*1.075);ax.set_ylim(-.08,1.96)
     ax.set_yticks((1.17,.27),[b['label'] for b in bs]);ax.tick_params(axis='y',length=0)

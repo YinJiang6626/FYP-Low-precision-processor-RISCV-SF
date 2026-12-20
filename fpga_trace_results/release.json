@@ -28,7 +28,7 @@
     "fpga_trace/export_csv.py": "0cb4e3f83e1c001f3e43d4ff1e10a12c62c240992fd4689041d9b070fcd0486a",
     "fpga_trace/kernels.c": "358182278ce240a8254f9fa8ed5d8e4ad31e20cb72353bd49a7da9572ada00b5",
     "fpga_trace/model.py": "73a56f98174736b1110420783acc9e353c632ee886a4e153cd1159c131c3946c",
-    "fpga_trace/plot.py": "5472d8a8d087814e1ef640285cd60af21a55c09944f2fc8881e174588d96faf4",
+    "fpga_trace/plot.py": "d4a9db556652182da9895a13e52be96bc594ba2aa84fa41aaf3ed8cf76105cfb",
     "fpga_trace/publish.py": "f06c351fdb11940fee7ce763dda9e13e68e66079fd51e37ae485fe1cb25e480a",
     "fpga_trace/README.md": "887018ecc879972bbd2b663cfe5e1d68c2cc945c899b1aec39a467f37d5b8f9f",
     "fpga_trace/rtl/tb_trace.sv": "405a37bc056d34a310b94ec3fabee376f4748e0c784ec11374d0aba2b171bfaa",
