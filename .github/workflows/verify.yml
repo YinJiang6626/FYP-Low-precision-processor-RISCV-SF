@@ -58,6 +58,14 @@ jobs:
           python fpga_trace/run_host.py --firmware artifacts/fpga_trace/ci-firmware --out artifacts/fpga_trace/ci-host
       - name: Reconcile published per-cycle RTL traces and CSV evidence
         run: python fpga_trace/audit.py
+      - name: Check trusted-input INT2 packing and compiler-call ablations
+        run: python -m unittest discover -s int2_opt/tests -v
+      - name: Execute every INT2 optimization backend against independent gold
+        run: |
+          python int2_opt/build.py --host --out artifacts/int2_opt/ci-firmware
+          python int2_opt/run_host.py --firmware artifacts/int2_opt/ci-firmware --out artifacts/int2_opt/ci-host
+      - name: Reconcile INT2 optimization cycles, calls and inherited pack usage
+        run: python int2_opt/audit.py
       - name: Check tracked public boundary
         run: python scripts/check_public_repository.py --index
       - name: Audit published physical captures and recalculate metrics

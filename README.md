@@ -87,6 +87,14 @@ Adjust the local tool paths in the scripts for another machine. The shared FPGA-
 
 ## Results
 
+**INT2 packing and compiler-call optimization:** the [optimization ladder](int2_opt/README.md)
+removes repeated value checks under an explicit trusted-input contract, improves
+packing, and separates ordinary calls, inline specialization and inherited
+`cv.pack` assistance. See the [new cycle evidence and figures](int2_opt_results/README.md).
+The compiler remains the accepted L2 Clang at O2; no new automatic GEMM pass or
+INT8-to-INT2 hardware compression instruction is claimed. Physical execution
+and power remain `NOT_RUN`.
+
 **Chronological cycle tracing:** the [new tracing workflow](fpga_trace/README.md)
 checks every output in every round, captures lossless RTL cycle CSVs and publishes
 the [A1 → B → G1 → check viewer and figures](fpga_trace_results/README.md).
