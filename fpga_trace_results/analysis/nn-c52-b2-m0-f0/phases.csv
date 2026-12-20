@@ -1,0 +1,5 @@
+round,phase,start_cycle,end_cycle,cycles,time_us,preparation,memory_io,dot_product,issued,instructions,nonissue_cycles,load_stall,jr_stall,imiss,data_wait,reads,writes
+1,A1,0,6221,6221,62.21,5208,1013,0,5325,5325,896,3,10,0,0,295,160
+1,B,6221,12241,6020,60.2,5092,928,0,5228,5228,792,1,6,0,0,269,136
+1,G1,12241,13995,1754,17.54,0,582,1172,1278,1278,476,10,5,0,0,287,24
+1,check,13995,14093,98,0.98,55,43,0,87,87,11,1,0,0,0,16,6

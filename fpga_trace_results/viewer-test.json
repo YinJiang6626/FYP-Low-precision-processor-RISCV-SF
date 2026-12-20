@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_BROWSER",
+  "interactions": 204,
+  "cases": 7,
+  "widths": [
+    1180,
+    390,
+    320
+  ],
+  "errors": []
+}

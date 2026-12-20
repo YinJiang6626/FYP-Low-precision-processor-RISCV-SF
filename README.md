@@ -87,6 +87,13 @@ Adjust the local tool paths in the scripts for another machine. The shared FPGA-
 
 ## Results
 
+**Chronological cycle tracing:** the [new tracing workflow](fpga_trace/README.md)
+checks every output in every round, captures lossless RTL cycle CSVs and publishes
+the [A1 → B → G1 → check viewer and figures](fpga_trace_results/README.md).
+The same common ELF compares scalar C, the existing INT8 baseline and NN.
+First-round and complete-reuse speedups are reported separately. These are
+100 MHz RTL measurements; physical execution and power remain `NOT_RUN`.
+
 **Preparation optimization:** the [follow-up experiment](fpga_opt/README.md)
 retains historical paths in a common ELF, fuses checked packing/transpose/im2col,
 tiles GEMM and adds fair raw-input scalar and stronger existing INT8 baselines.

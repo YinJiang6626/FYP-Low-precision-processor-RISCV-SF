@@ -1,0 +1,166 @@
+{
+  "": {
+    "address": 0,
+    "size": 0
+  },
+  "$xrv32i2p1_m2p0_zicsr2p0_zmmul1p0": {
+    "address": 2048,
+    "size": 0
+  },
+  "$xrv32i2p1_m2p0_c2p0_zicsr2p0_zmmul1p0_zca1p0": {
+    "address": 1152,
+    "size": 0
+  },
+  "$x": {
+    "address": 11340,
+    "size": 0
+  },
+  "raw_a": {
+    "address": 268451840,
+    "size": 4100
+  },
+  "qa": {
+    "address": 268455952,
+    "size": 4096
+  },
+  "raw_b": {
+    "address": 268460048,
+    "size": 4100
+  },
+  "qb": {
+    "address": 268464160,
+    "size": 4096
+  },
+  "gold": {
+    "address": 11384,
+    "size": 7728
+  },
+  "cases": {
+    "address": 19112,
+    "size": 5880
+  },
+  "execute": {
+    "address": 4050,
+    "size": 130
+  },
+  "$d": {
+    "address": 0,
+    "size": 0
+  },
+  "backend": {
+    "address": 268468256,
+    "size": 4
+  },
+  "failures": {
+    "address": 268468260,
+    "size": 4
+  },
+  "fault": {
+    "address": 268468264,
+    "size": 4
+  },
+  "cursor": {
+    "address": 268468268,
+    "size": 4
+  },
+  "bias": {
+    "address": 268468276,
+    "size": 32
+  },
+  "image": {
+    "address": 268468308,
+    "size": 512
+  },
+  "out": {
+    "address": 268468820,
+    "size": 1024
+  },
+  "pack4": {
+    "address": 4180,
+    "size": 370
+  },
+  "pack2": {
+    "address": 4550,
+    "size": 586
+  },
+  "prep_b8": {
+    "address": 6670,
+    "size": 564
+  },
+  "prep_b4": {
+    "address": 7234,
+    "size": 550
+  },
+  "prep_b2": {
+    "address": 7784,
+    "size": 550
+  },
+  "trace_G": {
+    "address": 2556,
+    "size": 212
+  },
+  "trace_prepare_b": {
+    "address": 11340,
+    "size": 42
+  },
+  "trace_check": {
+    "address": 2768,
+    "size": 270
+  },
+  "opt_prepare_a": {
+    "address": 5136,
+    "size": 1534
+  },
+  "__bss_end": {
+    "address": 268469844,
+    "size": 0
+  },
+  "signature": {
+    "address": 268435456,
+    "size": 16384
+  },
+  "trace_A": {
+    "address": 2096,
+    "size": 394
+  },
+  "_start": {
+    "address": 512,
+    "size": 0
+  },
+  "eval_signature_count": {
+    "address": 268468272,
+    "size": 4
+  },
+  "trap_fail": {
+    "address": 2052,
+    "size": 0
+  },
+  "signature_start": {
+    "address": 268435456,
+    "size": 0
+  },
+  "__bss_start": {
+    "address": 268451840,
+    "size": 0
+  },
+  "debug_entry": {
+    "address": 2048,
+    "size": 0
+  },
+  "main": {
+    "address": 3038,
+    "size": 1012
+  },
+  "trace_B": {
+    "address": 2490,
+    "size": 66
+  },
+  "opt_gemm": {
+    "address": 8334,
+    "size": 3006
+  },
+  "signature_end": {
+    "address": 268451840,
+    "size": 0
+  }
+}
