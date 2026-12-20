@@ -66,6 +66,14 @@ jobs:
           python int2_opt/run_host.py --firmware artifacts/int2_opt/ci-firmware --out artifacts/int2_opt/ci-host
       - name: Reconcile INT2 optimization cycles, calls and inherited pack usage
         run: python int2_opt/audit.py
+      - name: Check INT32-to-INT8 rounding, saturation and packed tails
+        run: python -m unittest discover -s quant8_eval/tests -v
+      - name: Execute all quantization software and core combinations
+        run: |
+          python quant8_eval/build.py --host --out artifacts/quant8_eval/ci-firmware
+          python quant8_eval/run_host.py --firmware artifacts/quant8_eval/ci-firmware --out artifacts/quant8_eval/ci-host
+      - name: Reconcile published quantization cycles and first-block slices
+        run: python quant8_eval/audit.py
       - name: Check tracked public boundary
         run: python scripts/check_public_repository.py --index
       - name: Audit published physical captures and recalculate metrics

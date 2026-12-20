@@ -32,6 +32,7 @@ xsim.dir/
 /artifacts/fpga_opt/
 /artifacts/fpga_trace/
 /artifacts/int2_opt/
+/artifacts/quant8_eval/
 /vivado_featurestore.json
 
 # Generated release archives and local delivery probes

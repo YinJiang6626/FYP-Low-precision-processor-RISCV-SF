@@ -87,6 +87,11 @@ Adjust the local tool paths in the scripts for another machine. The shared FPGA-
 
 ## Results
 
+**INT32 to INT8 quantization:** the [new quantization evaluation](quant8_eval/README.md)
+measures scaling, rounding, saturation and packing with matched baseline/NN software.
+See [real cycle CSVs, four-phase figures and the first-four-values A1 timeline](quant8_eval_results/README.md).
+Earlier INT2 preparation figures measure packing of values already in range, not arbitrary INT8 quantization.
+
 **INT2 packing and compiler-call optimization:** the [optimization ladder](int2_opt/README.md)
 removes repeated value checks under an explicit trusted-input contract, improves
 packing, and separates ordinary calls, inline specialization and inherited
